@@ -464,14 +464,16 @@ a { color: var(--sand); }
 }
 
 .plan-single {
-  max-width: 36rem;
+  width: 100%;
+  max-width: 64rem;
 }
 
 .plan-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  max-width: 48rem;
+  gap: 16px;
+  width: 100%;
+  max-width: none;
 }
 
 .plan-card {
@@ -487,12 +489,12 @@ a { color: var(--sand); }
   border: 0;
   border-radius: 0;
   border-bottom: 2px solid var(--brass);
-  height: 248px;
+  height: 480px;
   aspect-ratio: auto;
 }
 
 .plan-grid .plan-card .hero {
-  height: 220px;
+  height: 420px;
 }
 
 .plan-open {
@@ -608,10 +610,15 @@ a { color: var(--sand); }
     grid-template-columns: 1fr;
   }
   .plan-single, .plan-grid { max-width: none; }
-  .plan-card .hero, .plan-grid .plan-card .hero { height: 200px; }
+  .plan-card .hero, .plan-grid .plan-card .hero { height: 400px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .item { grid-template-columns: 28px minmax(0, 1fr); }
   .item .court-select { grid-column: 2; width: 100%; }
   .bar-row { grid-template-columns: 1fr; gap: 4px; }
   .page-title { font-size: 26px; }
+}
+
+@media (min-width: 1024px) {
+  .plan-card .hero { height: 520px; }
+  .plan-grid .plan-card .hero { height: 460px; }
 }
