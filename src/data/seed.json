@@ -1,0 +1,1927 @@
+{
+  "PROJECT_MEDIA": {
+    "atlas-ranch": {
+      "src": "/images/proj-atlas-ranch-ai.jpg",
+      "fit": "contain",
+      "alt": "Atlas Ranch AI community land plan"
+    },
+    "blue-sky": {
+      "src": "/images/proj-blue-sky-ai.jpg",
+      "fit": "contain",
+      "alt": "Blue Sky Lockhart AI illustrative build-out land plan"
+    },
+    "ridge-west": {
+      "src": "/images/proj-ridge-west.jpg",
+      "fit": "contain",
+      "alt": "Ridge West AI community concept plan"
+    },
+    "local-on-main": {
+      "src": "/images/proj-local-on-main.jpg",
+      "fit": "cover",
+      "alt": "Local on Main aerial rendering"
+    },
+    "easton-park": {
+      "src": "/images/proj-easton-park.jpg",
+      "fit": "cover",
+      "alt": "Local at Easton Park exterior rendering"
+    },
+    "frio": {
+      "src": "/images/proj-frio-tower.jpg",
+      "fit": "contain",
+      "alt": "Frio tower rendering from the Wilson Capital deck"
+    },
+    "goodnight-ranch": {
+      "src": "/images/proj-goodnight-ranch.jpg",
+      "fit": "cover",
+      "alt": "Dwell at Goodnight Ranch Site 7 4-plex elevation rendering"
+    },
+    "harvest-ridge": {
+      "src": "/images/proj-harvest-ridge.jpg",
+      "fit": "cover",
+      "alt": "Local at Hutto exterior rendering"
+    },
+    "mlk-tannehill": {
+      "src": "/images/proj-mlk-tannehill.jpg",
+      "fit": "cover",
+      "alt": "Avenue at MLK aerial rendering"
+    },
+    "ridge-central": {
+      "src": "/images/proj-ridge-central.jpg",
+      "fit": "contain",
+      "alt": "The Ridge overall community concept plan"
+    },
+    "ridge-east": {
+      "src": "/images/proj-ridge-east.jpg",
+      "fit": "contain",
+      "alt": "Ridge East AI master land plan"
+    },
+    "the-jacob": {
+      "src": "/images/proj-jacob-tower.jpg",
+      "fit": "contain",
+      "alt": "Jacob tower rendering from the Wilson Capital deck"
+    },
+    "wildhorse": {
+      "src": "/images/proj-wildhorse.jpg",
+      "fit": "cover",
+      "alt": "Local at Wildhorse exterior rendering"
+    },
+    "wilson-tower": {
+      "src": "/images/proj-wilson-tower-deck.jpg",
+      "fit": "contain",
+      "alt": "Wilson Tower rendering from the Wilson Capital deck"
+    }
+  },
+  "PROJECT_CONTRACTS": [
+    {
+      "projectId": "atlas-ranch",
+      "projectName": "Atlas Ranch",
+      "category": "PSA & Builder",
+      "name": "Phase 1 Lot Takedown PSA & First Amendment",
+      "counterparty": "D.R. Horton",
+      "terms": "225 lots (Phase 1 Sec 1); MUD 1 Letter of Acceptance issued Dec 16; late Jan-early Feb 2027 lot closing target.",
+      "deadline": "Feasibility Dec 27 \u00b7 Title cure Dec 28",
+      "status": "Feasibility Pending",
+      "tone": "warning"
+    },
+    {
+      "projectId": "atlas-ranch",
+      "projectName": "Atlas Ranch",
+      "category": "MUD & Utility",
+      "name": "WaterFleet MBR WWTP Lease & Operations",
+      "counterparty": "WaterFleet / Atlas Ranch MUD No. 1",
+      "terms": "Temporary/modular MBR WWTP lease (10 MUD conditions open); pump-and-haul cleared via Si Enviro until ~50 homes.",
+      "deadline": "Punch list Dec 28 \u00b7 Permit WQ0016228001 transfer",
+      "status": "Conditions Open",
+      "tone": "warning"
+    },
+    {
+      "projectId": "atlas-ranch",
+      "projectName": "Atlas Ranch",
+      "category": "MUD & Utility",
+      "name": "Jarrell-Schwertner WSC Release & Easement",
+      "counterparty": "Jarrell-Schwertner WSC",
+      "terms": "Written commitment on release alignment needed for D.R. Horton and title company.",
+      "deadline": "Dec 28 (Mona call)",
+      "status": "Action Needed",
+      "tone": "warning"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "SH 130 & Infra",
+      "name": "SH 130 Interchange Funding Agreement",
+      "counterparty": "Blue Sky Infra, LLC (BSI / SH 130 Concession Co.)",
+      "terms": "Up to $5.0M reimbursement ($750K first draw cap; 85% of $5.05M budget = ~$4.29M cap) + up to $5.0M commercial bonuses ($1M at 600K GSF, +$1M per 200K GSF). 450+ home COs/sales required by Dec 31, 2031.",
+      "deadline": "Executed Nov 30 \u00b7 450 COs by Dec 31, 2031",
+      "status": "Executed",
+      "tone": "success"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "SH 130 & Infra",
+      "name": "Blue Sky Infrastructure Covenant & Declarant Assignment",
+      "counterparty": "Blue Sky Infra, LLC (Caldwell Co. Recorded)",
+      "terms": "Assessments of $10/home/mo + $2/GSF/yr commercial starting at first CO. Covenant Doc. 2026-010169 (Dec 11); Assignment Doc. 2026-010419 (Dec 18). Resolve 10.010-ac Directors Lot carve-out.",
+      "deadline": "Designation of Improvement Area before Draw #1",
+      "status": "Recorded",
+      "tone": "success"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "SH 130 & Infra",
+      "name": "SH 130 Project Management Agreement & Kimley-Horn PS&E",
+      "counterparty": "Blue Sky Infra, LLC / Kimley-Horn",
+      "terms": "BSI PM fee: 6% of budgeted access-road hard costs (4% post-payoff). Kimley-Horn unsigned PS&E: $370K ramps + $343.5K access road LS (+$50K/ea hourly).",
+      "deadline": "TxDOT internal meeting 1st wk Jan 2027",
+      "status": "Awaiting TxDOT / BSI",
+      "tone": "warning"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "MUD & Utility",
+      "name": "AUC Wholesale Wastewater Agreement",
+      "counterparty": "AUC Group / Chisholm MUD No. 1",
+      "terms": "ABHR countered Dec 23 at $80/ESFC/mo all-in + 3% CPI cap (vs. AUC $86 + pass-throughs).",
+      "deadline": "Target before Jan 5 MUD board meeting",
+      "status": "In Negotiation",
+      "tone": "warning"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "MUD & Utility",
+      "name": "Maxwell SUD NSSA, Billing & Elevated Storage Tank License",
+      "counterparty": "Maxwell SUD / Crossroads Utility Services",
+      "terms": "NSSA & wastewater billing agreement under review; EST logo design & license agreement on Maxwell board track.",
+      "deadline": "Jan 5 Chisholm MUD meeting",
+      "status": "In Review"
+    },
+    {
+      "projectId": "blue-sky",
+      "projectName": "Blue Sky Lockhart",
+      "category": "Construction & Design",
+      "name": "Landmark Elevated Storage Tank & CC Carlton Site Work",
+      "counterparty": "Landmark Structures / CC Carlton",
+      "terms": "EST substantial completion Jun 1, 2027; CC Carlton Pay Apps #3 & #7 pending year-end processing.",
+      "deadline": "Pay Apps late Dec \u00b7 EST Jun 1, 2027",
+      "status": "Active Construction",
+      "tone": "success"
+    },
+    {
+      "projectId": "ridge-west",
+      "projectName": "Ridge West",
+      "category": "PSA & Builder",
+      "name": "Ridge West Lot Takedown Contract & Earnest Money",
+      "counterparty": "LGI Homes",
+      "terms": "$572,200 remaining earnest money (all three deposits due); wire confirmation pending with title as of Dec 24.",
+      "deadline": "Dec 24 (Unconfirmed)",
+      "status": "Wire Unconfirmed",
+      "tone": "danger"
+    },
+    {
+      "projectId": "ridge-west",
+      "projectName": "Ridge West",
+      "category": "MUD & Utility",
+      "name": "NFA Series 2026 CABs Trust Indenture & Maturity Guaranty",
+      "counterparty": "RBC / UMB Trustee / Parklands MUD No. 1",
+      "terms": "$32.8M par ($32.2M funded; 8.5% to 2043). The Ridge WC LP guarantees 2043 maturity shortfall capped at $35.52M. Req #1 ($4.77M) sent Dec 15.",
+      "deadline": "Confirm $4.77M UMB wire \u00b7 Jan 12 MUD board",
+      "status": "Closed \u00b7 Req #1 Pending",
+      "tone": "warning"
+    },
+    {
+      "projectId": "ridge-west",
+      "projectName": "Ridge West",
+      "category": "MUD & Utility",
+      "name": "Goforth SUD NSSA, Crossroads Ops & 11.199-Ac Annexation",
+      "counterparty": "Goforth SUD / Crossroads / ABHR",
+      "terms": "Goforth SUD NSSA & WWTF supplier on Dec 8 board track; GMS Group redlined annexation numbers Dec 24 for Eren Ulusoy to finalize.",
+      "deadline": "Jan 12 Parklands MUD packet",
+      "status": "Active"
+    },
+    {
+      "projectId": "ridge-east",
+      "projectName": "Ridge East",
+      "category": "Land & Leases",
+      "name": "HCISD Land Swap Extension & Plum Creek Easement",
+      "counterparty": "Hays CISD / Plum Creek Conservation District",
+      "terms": "HCISD swap extension decision due Dec 30; Plum Creek easement tracking toward Jan 2027 board agenda.",
+      "deadline": "Dec 30 (HCISD decision)",
+      "status": "Decision Due",
+      "tone": "warning"
+    },
+    {
+      "projectId": "ridge-east",
+      "projectName": "Ridge East",
+      "category": "Land & Leases",
+      "name": "Agricultural Grazing Lease Renewal",
+      "counterparty": "Curby Ohnheiser",
+      "terms": "Annual grazing lease renewal to preserve ag valuation / exemption status.",
+      "deadline": "Dec 31, 2026",
+      "status": "Renewal Due",
+      "tone": "warning"
+    },
+    {
+      "projectId": "easton-park",
+      "projectName": "Local at Easton Park",
+      "category": "Construction & Design",
+      "name": "Bank OZK Construction Loan Commitment ($34.5M)",
+      "counterparty": "Bank OZK",
+      "terms": "$34.5M construction loan committed; closing checklist, civil letters, and title/survey comments clearing for late Jan funding.",
+      "deadline": "Late Jan 2027 loan funding",
+      "status": "Closing Prep",
+      "tone": "warning"
+    },
+    {
+      "projectId": "mlk-tannehill",
+      "projectName": "Avenue at MLK",
+      "category": "PSA & Builder",
+      "name": "MLK Multifamily Purchase & Sale Agreement",
+      "counterparty": "Southwest Key (Seller) / Independence Title",
+      "terms": "Fully executed Dec 21, 2026; $130,000 earnest money receipt confirmation pending from Gay Heavilin; Inspection Period runs through Nov 16, 2027.",
+      "deadline": "EM confirmation Dec 24 \u00b7 Inspection Nov 16, 2027",
+      "status": "EM Unconfirmed",
+      "tone": "danger"
+    },
+    {
+      "projectId": "mlk-tannehill",
+      "projectName": "Avenue at MLK",
+      "category": "Construction & Design",
+      "name": "Due Diligence & Survey Proposal",
+      "counterparty": "Kimley-Horn",
+      "terms": "Signed Dec 21, 2026; civil due diligence and ALTA survey kicked off.",
+      "deadline": "Active DD",
+      "status": "Executed",
+      "tone": "success"
+    },
+    {
+      "projectId": "goodnight-ranch",
+      "projectName": "Dwell at Goodnight Ranch",
+      "category": "Construction & Design",
+      "name": "Site 7 Architectural & ARC Civil Contracts",
+      "counterparty": "Danze & Davis Architects / Civil Engineer",
+      "terms": "178-unit BTR Site 7 design & ARC submittal contracts executed; Preliminary Plan Review Dec 18; model delivery target Dec 2027.",
+      "deadline": "ARC approval Q1 2027",
+      "status": "Executed",
+      "tone": "success"
+    },
+    {
+      "projectId": "harvest-ridge",
+      "projectName": "Local at Hutto",
+      "category": "Construction & Design",
+      "name": "VeraBank Construction Loan ($34.2M) & Encore Payoff",
+      "counterparty": "VeraBank / Encore Bank",
+      "terms": "$34.2M planned construction loan targeting Mar-Apr 2027 start; Encore land loan payoff/extension items active late Dec.",
+      "deadline": "Encore Dec 30 \u00b7 Construction start Mar 2027",
+      "status": "In Process",
+      "tone": "warning"
+    }
+  ],
+  "DEADLINES": [
+    {
+      "id": "d1",
+      "date": "Dec 21 (3d late)",
+      "window": "overdue",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "Williamson County road acceptance for Phase 1",
+      "court": "Drenner Group (Leah Bojo)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "County Engineer likely declining roads; call targeted first week of Jan 2027 on MUD maintenance path.",
+      "statusLabel": "Overdue",
+      "statusTone": "danger"
+    },
+    {
+      "id": "d2",
+      "date": "Dec 23 (1d late)",
+      "window": "overdue",
+      "critical": false,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "Cave call outcome (2:00 PM CT Dec 23)",
+      "court": "Michael & Gray Civil (Crystal Hall, RJ Rychlik)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "We Owe",
+      "note": "No written outcome in email yet; Gray Civil closed until Jan 4.",
+      "statusLabel": "Overdue",
+      "statusTone": "danger"
+    },
+    {
+      "id": "d3",
+      "date": "Dec 24 (Today)",
+      "window": "7d",
+      "critical": true,
+      "project": "Avenue at MLK",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Independence Title receipt confirmation for $130,000 earnest money",
+      "court": "Independence Title (Gay Heavilin)",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Owed to Us",
+      "note": "Brad Hite confirmed wire went out Dec 23; no receipt email from Independence Title as of Dec 24, 9:48 PM CT.",
+      "statusLabel": "Unconfirmed",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d4",
+      "date": "Dec 24 (Today)",
+      "window": "7d",
+      "critical": true,
+      "project": "Ridge West",
+      "stage": "Construction",
+      "title": "Confirm LGI earnest money wire ($572,200 remaining; deposits 2, 3 & 4)",
+      "court": "Bradley / LGI Homes / Independence Title",
+      "owners": [
+        "Bradley",
+        "Taylor"
+      ],
+      "direction": "Owed to Us",
+      "note": "Title had not received funds as of Dec 23 afternoon and sent no Dec 24 confirmation. Hold DOT & Tri-Party signatures until full $582,200 confirmed.",
+      "statusLabel": "Unconfirmed",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d5",
+      "date": "Dec 24 (Today)",
+      "window": "7d",
+      "critical": false,
+      "project": "Avenue at MLK",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Existing survey and due diligence materials from seller",
+      "court": "Southwest Key (Seller)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Due under Dec 21 PSA."
+    },
+    {
+      "id": "d6",
+      "date": "Sun Dec 27",
+      "window": "7d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "D.R. Horton feasibility period ends (223 lots, $10.59M)",
+      "court": "D.R. Horton / DBC",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "If missed, Horton can walk prior to Notice of Suitability. No countersigned First Amendment seen yet.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d7",
+      "date": "Mon Dec 28",
+      "window": "7d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "Title-objection cure period ends; tell Mona re JSWSC firm written commitment",
+      "court": "Michael / Mona (DBC) / Gray Civil (RJ Rychlik)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "We Owe",
+      "note": "Horton can terminate on some or all lots if uncured. JSWSC Dec 23 redline holds release until all route easements are in.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d8",
+      "date": "Mon Dec 28",
+      "window": "7d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "WaterFleet WWTP punch list (Rev E) & two 2-inch HOA irrigation meters",
+      "court": "WaterFleet (Jacob Taylor) / AO (Tim Carter) / Si Enviro",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Open WaterFleet lease link sent to Ryan Harper Dec 23 10:03 PM CT. Sign HOA meter application on Dec 28.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d9",
+      "date": "Wed Dec 30",
+      "window": "7d",
+      "critical": true,
+      "project": "Ridge West",
+      "stage": "Construction",
+      "title": "Decide whether Mona asks HCISD for 2-week land swap feasibility extension",
+      "court": "Michael",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "We Owe",
+      "note": "Feasibility period ends approx Jan 4, 2027.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d10",
+      "date": "Wed Dec 30",
+      "window": "7d",
+      "critical": true,
+      "project": "Local at Easton Park",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Refreshed Encore Bank payoff letter (current quote expires Dec 30)",
+      "court": "Encore Bank",
+      "owners": [
+        "Taylor"
+      ],
+      "direction": "Owed to Us",
+      "note": "Needed ahead of late-January Bank OZK $34.5M construction loan closing.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d11",
+      "date": "Thu Dec 31",
+      "window": "7d",
+      "critical": true,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Approve CC Carlton Pay App #7 ($2,569,021.76) & confirm 2027 ag application",
+      "court": "Sae, Taylor & Monica / CCAD (Julia Crawford)",
+      "owners": [
+        "Sae",
+        "Taylor",
+        "Monica"
+      ],
+      "direction": "We Owe",
+      "note": "Retainage settled; needs Sae & Taylor sign-off before Monica releases year-end payment.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d12",
+      "date": "Thu Dec 31",
+      "window": "7d",
+      "critical": true,
+      "project": "Ridge West",
+      "stage": "Construction",
+      "title": "Curby grazing COI (before Jan 1 lease), parcel merge & CC Carlton Pay App #3 ($1.17M)",
+      "court": "Curby / Ryan LLC (Kevin Conrad) / CC Carlton",
+      "owners": [
+        "Michael",
+        "Monica"
+      ],
+      "direction": "Owed to Us",
+      "note": "Insurance certificate naming The Ridge WC LP as additional insured required before Jan 1.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d13",
+      "date": "Thu Dec 31",
+      "window": "7d",
+      "critical": false,
+      "project": "Local at Hutto",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Veritas term sheet extension decision (also applies to Local at Wildhorse)",
+      "court": "Michael & Taylor",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "We Owe",
+      "note": "Both signed Veritas term sheets expire Dec 31; no extension request found in sent mail."
+    },
+    {
+      "id": "d14",
+      "date": "Thu Dec 31",
+      "window": "7d",
+      "critical": false,
+      "project": "Avenue at MLK",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Title commitment due (10 days after Dec 21 PSA Effective Date)",
+      "court": "Seller / Independence Title",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Required to kick off title review during Inspection Period."
+    },
+    {
+      "id": "d15",
+      "date": "Fri Jan 1",
+      "window": "30d",
+      "critical": true,
+      "project": "Local at Easton Park",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Maple Armor quarterly interest & project update (also Local at Hutto & Local at Wildhorse)",
+      "court": "Taylor / Monica",
+      "owners": [
+        "Taylor",
+        "Monica"
+      ],
+      "direction": "Deadline",
+      "note": "Local at Easton Park carries 5% late charge after 3 business days and default after 5; Local at Hutto & Local at Wildhorse carry late charge/default.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d16",
+      "date": "Mon Jan 4",
+      "window": "30d",
+      "critical": true,
+      "project": "Ridge West",
+      "stage": "Construction",
+      "title": "HCISD land swap feasibility ends; ABHR answer on Niederwald consent & bond election",
+      "court": "ABHR (Ryan Harper) / HCISD counsel / Gray Civil",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Either party may terminate before Jan 4. Eren Ulusoy (Gray Civil) OOO until Jan 4.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d17",
+      "date": "Mon Jan 4",
+      "window": "30d",
+      "critical": true,
+      "project": "Local at Easton Park",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Mr. Cai in town for Bank OZK loan documents",
+      "court": "Taylor / Maple Armor",
+      "owners": [
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "If missed, late-January Bank OZK funding slips.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d18",
+      "date": "Mon Jan 4",
+      "window": "30d",
+      "critical": false,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Consultant reports due for Jan 5 Chisholm MUD No. 1 meeting & CO 9 write-up ($230,670)",
+      "court": "Kimley-Horn / ABHR / Jones-Heroy",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Also confirms whether Kimley-Horn Oct 1 fees still hold on Avenue at MLK."
+    },
+    {
+      "id": "d19",
+      "date": "Tue Jan 5",
+      "window": "30d",
+      "critical": true,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Chisholm MUD No. 1 board meeting (12:00 PM CT at ABHR)",
+      "court": "ABHR / Michael",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "Agenda: Sec 1 pay estimates/COs, 125k GPD WWTF, FHR/WTG encroachments, Maxwell SUD NSSA & billing, AUC wholesale WW ($80 counter), Crossroads ops."
+    },
+    {
+      "id": "d20",
+      "date": "Thu Jan 7",
+      "window": "30d",
+      "critical": false,
+      "project": "Dwell at Goodnight Ranch",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Preliminary plan review call (offsite grading & commercial tract)",
+      "court": "Benchmark (Jake Gillespie)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Owed to Us",
+      "note": "Plans submitted Dec 18; exact time Jan 7 or Jan 8 unconfirmed."
+    },
+    {
+      "id": "d21",
+      "date": "Fri Jan 8",
+      "window": "30d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "Seller completion extension check, AO contract missing terms & Horton \u00a74.04(b) fee letter",
+      "court": "Michael / Sae / Mona (DBC) / Scott Brooks (Jones-Heroy)",
+      "owners": [
+        "Michael",
+        "Sae"
+      ],
+      "direction": "We Owe",
+      "note": "Scott Brooks OOO until Jan 4; fee letter triggers Horton $7,000/lot under \u00a74.04(b).",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d22",
+      "date": "Fri Jan 8",
+      "window": "30d",
+      "critical": true,
+      "project": "Local at Easton Park",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Draft ALTA surveys for both lots with Bank OZK comments",
+      "court": "CBD (Aaron Thomason)",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Owed to Us",
+      "note": "Longest-lead item for late-January OZK closing."
+    },
+    {
+      "id": "d23",
+      "date": "Sat Jan 9",
+      "window": "30d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "Seller 60-day completion date (WWTP/spray field) & Encore post-closing director-lot cleanup",
+      "court": "Troutman (Jeff Hubenak) / ABHR (Ryan Harper) / Seller",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "Without written extension from seller, step-in rights start after cure period.",
+      "statusLabel": "Critical",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d24",
+      "date": "Tue Jan 12",
+      "window": "30d",
+      "critical": false,
+      "project": "Ridge West",
+      "stage": "Construction",
+      "title": "Parklands MUD No. 1 regular board meeting (1:00 PM CT at ABHR, target cadence)",
+      "court": "ABHR / Gray Civil (Eren Ulusoy)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "Eren needs to finalize 11.199-ac annexation feasibility report blanks using GMS Group Dec 24 bond numbers."
+    },
+    {
+      "id": "d25",
+      "date": "Fri Jan 15",
+      "window": "30d",
+      "critical": true,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Q4 unsold-lot inventory report to Prosperity Bank",
+      "court": "Monica / Taylor",
+      "owners": [
+        "Monica",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "Missing triggers loan covenant breach.",
+      "statusLabel": "Covenant",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d26",
+      "date": "Wed Jan 20",
+      "window": "30d",
+      "critical": true,
+      "project": "Local at Easton Park",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Bank OZK $34.5M construction loan funding (target, ~2 wks after Jan 4)",
+      "court": "Taylor / Bank OZK / Parker Poe",
+      "owners": [
+        "Taylor",
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "If missed, vertical construction start slips.",
+      "statusLabel": "Milestone",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d27",
+      "date": "Wed Jan 20",
+      "window": "30d",
+      "critical": false,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Landmark water tower tank hoist",
+      "court": "Landmark / Michael / Sae",
+      "owners": [
+        "Michael",
+        "Sae"
+      ],
+      "direction": "Deadline",
+      "note": "Substantial completion targeted Jun 1, 2027."
+    },
+    {
+      "id": "d28",
+      "date": "Jan 30",
+      "window": "90d",
+      "critical": true,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Annual borrower financials & guarantor PFS due to Prosperity Bank",
+      "court": "Monica / Taylor",
+      "owners": [
+        "Monica",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "Annual loan covenant deliverable."
+    },
+    {
+      "id": "d29",
+      "date": "Feb 1",
+      "window": "90d",
+      "critical": true,
+      "project": "Local at Hutto",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Lift station CSA Phase 2 deposit ($296,010.30 backstop)",
+      "court": "Michael / Taylor",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "Contractual backstop date."
+    },
+    {
+      "id": "d30",
+      "date": "Feb 3 (est.)",
+      "window": "90d",
+      "critical": false,
+      "project": "Ridge East",
+      "stage": "Entitlement & Predevelopment",
+      "title": "HCISD land swap closing (~49.86 ac for ~51.28 ac)",
+      "court": "Michael / DBC",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "Estimated closing date following Jan 4 feasibility."
+    },
+    {
+      "id": "d31",
+      "date": "Feb 5 (est.)",
+      "window": "90d",
+      "critical": true,
+      "project": "Atlas Ranch",
+      "stage": "Construction",
+      "title": "D.R. Horton lot closing (223 lots, $10.59M)",
+      "court": "Michael / Taylor / DBC",
+      "owners": [
+        "Michael",
+        "Taylor"
+      ],
+      "direction": "Deadline",
+      "note": "Estimated closing window late Jan to early Feb 2027.",
+      "statusLabel": "Milestone",
+      "statusTone": "warning"
+    },
+    {
+      "id": "d32",
+      "date": "Feb 15",
+      "window": "90d",
+      "critical": true,
+      "project": "Blue Sky Lockhart",
+      "stage": "Construction",
+      "title": "Developer Q4 continuing-disclosure report to UMB (MSRB filing Feb 25)",
+      "court": "Monica / Launch DFA",
+      "owners": [
+        "Monica"
+      ],
+      "direction": "Deadline",
+      "note": "SEC Rule 15c2-12 requirement under NFA Series 2026 CABs."
+    },
+    {
+      "id": "d33",
+      "date": "Mar 3 & Mar 8",
+      "window": "90d",
+      "critical": true,
+      "project": "Dwell at Goodnight Ranch",
+      "stage": "Entitlement & Predevelopment",
+      "title": "Feasibility ends Mar 3 (EM goes hard); $200,000 additional EM due Mar 8",
+      "court": "Michael / Jordan Cronin (Drenner)",
+      "owners": [
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "Resolve fence encroachment (exception 10.6) & Post-Closing Agreement prior to Mar 3."
+    },
+    {
+      "id": "d34",
+      "date": "Mar 13 & Mar 17",
+      "window": "90d",
+      "critical": false,
+      "project": "Wilson Tower",
+      "stage": "Entitlement & Predevelopment",
+      "title": "SXSW 2027 use of 410 E 5th lot (Mar 13); Georgetown BTR utility eval expected (Mar 17)",
+      "court": "Taylor / Kimley-Horn",
+      "owners": [
+        "Taylor",
+        "Michael"
+      ],
+      "direction": "Deadline",
+      "note": "90-day City of Georgetown review submitted Dec 17."
+    }
+  ],
+  "DEBT_FACILITIES": [
+    {
+      "project": "Ridge West",
+      "facility": "UBank Land Loan",
+      "closedDate": "Jun 23, 2026",
+      "amount": "$49.0M",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Early-Jan call on aligning principal reductions with lot takedowns; First America tri-party amendment pending.",
+      "status": "Closed"
+    },
+    {
+      "project": "Ridge West",
+      "facility": "NFA Series 2026 CABs (RBC / UMB Trustee \u2014 Parklands MUD No. 1)",
+      "closedDate": "Oct 27, 2026",
+      "amount": "$32.8M par ($32.2M funded)",
+      "fundedOrBalance": "UMB Project Fund: $22.28M (11/30)",
+      "pendingAndCovenants": "Req #1 ($4.77M) sent to UMB Dec 15 (~$17.50M pro forma; wire confirmation pending). The Ridge WC LP guarantees 2043 maturity shortfall capped at $35.52M.",
+      "status": "Closed"
+    },
+    {
+      "project": "Blue Sky Lockhart",
+      "facility": "Prosperity Bank Land Loan",
+      "closedDate": "Jun 11, 2025",
+      "amount": "$30.0M",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Q4 unsold-lot inventory due Jan 15; annual borrower financials & guarantor PFS due Jan 30.",
+      "status": "Closed"
+    },
+    {
+      "project": "Atlas Ranch",
+      "facility": "Encore Bank Land Loan",
+      "closedDate": "Nov 10, 2026",
+      "amount": "$26.0M",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Post-closing items & MUD director-lot cleanup due Jan 9; Horton Partial Release/Attornment pending. Forward funding not yet closed (decide $24.5M basis allocation to MUD rights).",
+      "status": "Closed"
+    },
+    {
+      "project": "Blue Sky Lockhart",
+      "facility": "NFA Series 2026 Launch Bond CABs (D.A. Davidson / UMB \u2014 Chisholm MUD No. 1)",
+      "closedDate": "Jun 25, 2026",
+      "amount": "$22.35M par ($20.85M net)",
+      "fundedOrBalance": "UMB Project Fund: $7.22M (11/30)",
+      "pendingAndCovenants": "Req #6 ($4.21M) sent to UMB Dec 1 (~$3.01M pro forma; wire pending). No developer maturity guaranty. COI Fund ($51K) Day-180 sweep Dec 22; Q4 SEC 15c2-12 report due Feb 15.",
+      "status": "Closed"
+    },
+    {
+      "project": "Blue Sky Lockhart",
+      "facility": "Prosperity Bank Construction Loan",
+      "closedDate": "Jun 24, 2026",
+      "amount": "$20.0M",
+      "fundedOrBalance": "$13.1M funded",
+      "pendingAndCovenants": "Draw #6 funding confirmation pending (not received as of Dec 18); CO #6 confirmed at $1.04M.",
+      "status": "Closed"
+    },
+    {
+      "project": "Local at Wildhorse",
+      "facility": "Encore Acquisition Loan",
+      "closedDate": "Aug 7, 2025",
+      "amount": "$4.5M",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Replacement LOC No. 3179 acknowledged by City Dec 16; Maple Armor quarterly interest due Jan 1.",
+      "status": "Closed"
+    },
+    {
+      "project": "Local at Easton Park",
+      "facility": "Encore Acquisition Loan",
+      "closedDate": "Aug 7, 2025",
+      "amount": "$3.8M",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Current payoff quote expires Dec 30; being refinanced into Bank OZK $34.5M construction loan.",
+      "status": "Closed"
+    },
+    {
+      "project": "Local at Hutto",
+      "facility": "Encore Acquisition Loan + Second Lien",
+      "closedDate": "Aug 8, 2025 & Feb 2, 2026",
+      "amount": "$4.3M ($2.7M + $1.6M)",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Maple Armor quarterly interest & update due Jan 1.",
+      "status": "Closed"
+    },
+    {
+      "project": "Blue Sky Lockhart",
+      "facility": "JPM Development Subordinate Bonds",
+      "closedDate": "Aug 5, 2026",
+      "amount": "$500K",
+      "fundedOrBalance": "Closed",
+      "pendingAndCovenants": "Subordinate development bond layer alongside NFA Series 2026 CABs.",
+      "status": "Closed"
+    },
+    {
+      "project": "Local at Easton Park",
+      "facility": "Bank OZK Construction Loan",
+      "closedDate": "Target Jan 20, 2027",
+      "amount": "$34.5M",
+      "fundedOrBalance": "Committed",
+      "pendingAndCovenants": "Mr. Cai in town Jan 4; draft ALTA surveys due Jan 8; org chart/passport submission deferred until after holidays.",
+      "status": "Committed"
+    },
+    {
+      "project": "Local at Wildhorse",
+      "facility": "Construction Loan (60% LTC)",
+      "closedDate": "Planned",
+      "amount": "$44.8M",
+      "fundedOrBalance": "Planned",
+      "pendingAndCovenants": "Capital raise active; Veritas term sheets expire Dec 31.",
+      "status": "Planned"
+    },
+    {
+      "project": "Local at Hutto",
+      "facility": "VeraBank Construction Loan",
+      "closedDate": "Planned (Jan 2027 pick)",
+      "amount": "$34.2M (53% LTC)",
+      "fundedOrBalance": "Planned",
+      "pendingAndCovenants": "Preliminary terms (SOFR + 300) went to committee; March/April vertical start target.",
+      "status": "Planned"
+    }
+  ],
+  "PROJECTS": [
+    {
+      "id": "atlas-ranch",
+      "name": "Atlas Ranch",
+      "location": "Jarrell \u00b7 Williamson Co.",
+      "stage": "Construction",
+      "scale": "Master-planned land (Phase 1 Sec 1: 225 lots; Horton 223 lots / $10.59M)",
+      "nextMilestone": "D.R. Horton lot closing",
+      "milestoneTarget": "Late Jan \u2013 Early Feb 2027",
+      "budgetSpent": "Not tracked in Hub ($26M Encore loan closed Nov 10)",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 10,
+      "openOwedToUs": 22,
+      "overdueCount": 2,
+      "unconfirmedCount": 9,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Atlas%20Ranch",
+      "status": "Land closed Nov 10. Atlas Ranch MUD No. 1 accepted Phase 1 Sec 1 on Dec 16 (dropping WilCo road & WWTP permit transfer conditions), clearing immediate single-family connections via Si Enviro pump-and-haul. Urgent focus is D.R. Horton: feasibility ends Sun Dec 27 and title-objection cure ends Mon Dec 28. Bartlett Electric release filed for recording; JSWSC Dec 23 redline holds release until every route easement is in, requiring a new alignment avoiding Block H back lots. Irrigation pump station passed Dec 21 testing. Open WaterFleet WWTP lease link sent to Ryan Harper Dec 23 10:03 PM CT; RJ Rychlik (Gray Civil) and Scott Brooks (Jones-Heroy) are OOO until Jan 4. Michael emailed Jarrell ISD Dec 24 evening on elementary school groundbreaking.",
+      "needsConfirmation": [
+        "Whether to send Horton & title a firm written commitment on JSWSC release by Dec 28",
+        "New JSWSC water line alignment avoiding Block H",
+        "Whether seller extends Jan 9 completion date & whether WaterFleet $38,981/mo lease payments started",
+        "Horton countersignature on First Amendment & closing date (early Feb vs Jan 14)",
+        "County road acceptance vs MUD maintenance path; cave impact on Phase 10 lots"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Williamson County Phase 1 road acceptance",
+          "due": "Dec 21 (Overdue)",
+          "owner": "Drenner (Leah Bojo)",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "overdue": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Document Dec 23 cave call outcome",
+          "due": "Dec 23 (Overdue)",
+          "owner": "Michael / Gray Civil",
+          "owners": [
+            "Michael"
+          ],
+          "overdue": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Tell Mona re Horton/title written commitment & finalize JSWSC alignment",
+          "due": "Dec 28",
+          "owner": "Michael / Mona / RJ",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "WaterFleet WWTP punch list (Rev E) & two 2-inch HOA irrigation meters",
+          "due": "Dec 28",
+          "owner": "WaterFleet / AO / Si Enviro",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Sign HOA irrigation meter application & send Lamar billboard creative (Dec 31)",
+          "due": "Dec 28\u201331",
+          "owner": "Michael / Carolyn",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Check seller completion extension & resolve missing 11/16 terms in AO contract",
+          "due": "Jan 8",
+          "owner": "Michael / Sae / Mona",
+          "owners": [
+            "Michael",
+            "Sae"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Horton \u00a74.04(b) fee letter ($7k/lot) & Encore MUD director-lot cleanup (Jan 9)",
+          "due": "Jan 8\u20139",
+          "owner": "Jones-Heroy / Troutman / ABHR",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "MUD 1/2 boundary & 134.935-ac annexation map (Dec 24 Duggan instructions) & TLAP expansion model",
+          "due": "Jan 2027",
+          "owner": "Gray Civil / ABHR / Aqua TX",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "blue-sky",
+      "name": "Blue Sky Lockhart",
+      "location": "Caldwell Co. \u00b7 SH 130",
+      "stage": "Construction",
+      "scale": "~932 ac MPC \u00b7 Chisholm MUD No. 1",
+      "nextMilestone": "Landmark water tower substantial completion",
+      "milestoneTarget": "Jun 1, 2027 (tank hoist Jan 20)",
+      "budgetSpent": "$88.9M / $119.0M (75%, Dec 2026)",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 4,
+      "openOwedToUs": 8,
+      "overdueCount": 0,
+      "unconfirmedCount": 4,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20BlueSky",
+      "status": "Section 1 sitework active ($16.19M earned on CC Carlton contract). Retainage settled on Pay App #7 ($2,569,021.76), ready to pay before Dec 31 once Sae and Taylor approve. Chisholm MUD No. 1 meets Tue Jan 5 at 12:00 PM CT (reports due Jan 4); ABHR sent AUC our Dec 23 counter ($80/ESFC/mo all-in + 3% CPI cap). NFA Series 2026 CABs Project Fund was $7.22M on 11/30 with Req #6 ($4.21M) submitted Dec 1 (~$3.01M pro forma; wire confirmation pending). All four SH 130 BSI agreements executed Nov 30, Covenant recorded Dec 11 (Doc. 2026-010169), Assignment recorded Dec 18 (Doc. 2026-010419); TxDOT meets internally first week of Jan 2027 on ramp agreement and Kimley-Horn approval.",
+      "needsConfirmation": [
+        "Sae & Taylor approval for CC Carlton Pay App #7 ($2.57M)",
+        "Prosperity Draw #6 & UMB NFA Req #6 ($4.21M) wire receipts + Dec 22 COI sweep",
+        "CCAD confirmation that 2027 ag application is complete",
+        "Maturity & current balance of $30M Prosperity land note"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Approve & pay CC Carlton Pay App #7 ($2,569,021.76) before year end",
+          "due": "Dec 31",
+          "owner": "Sae / Taylor / Monica",
+          "owners": [
+            "Sae",
+            "Taylor",
+            "Monica"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "2027 ag application completeness confirmation",
+          "due": "Dec 31",
+          "owner": "CCAD (Julia Crawford)",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "CO 9 water import write-up ($230,670) & Jan 5 MUD consultant reports",
+          "due": "Jan 4",
+          "owner": "Kimley-Horn / ABHR",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "AUC wholesale wastewater counter ($80/ESFC/mo) & Crossroads ops/Maxwell billing",
+          "due": "Jan 5",
+          "owner": "AUC / ABHR (Ryan Harper)",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "TxDOT internal meeting on SH 130 ramp agreement & BSI consent to Kimley-Horn PS&E ($713.5K LS)",
+          "due": "Early Jan",
+          "owner": "TxDOT / BSI",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Void $101,194 sleeve CO, deliver design guidelines & confirm BSIC / Winstead opinion before BSI Draw #1",
+          "due": "Jan 2027",
+          "owner": "Taylor / Bradley / Winstead",
+          "owners": [
+            "Taylor",
+            "Bradley"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "ridge-west",
+      "name": "Ridge West",
+      "location": "Hays & Caldwell Co. \u00b7 Hwy 21",
+      "stage": "Construction",
+      "scale": "~517.6 ac in Parklands MUD No. 1 (Ph 1 & 2 sitework 24% complete)",
+      "nextMilestone": "Phase 1 & 2 substantial completion",
+      "milestoneTarget": "Jun 15, 2027",
+      "budgetSpent": "$101.0M / $133.0M (76%, Nov 2026)",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 7,
+      "openOwedToUs": 17,
+      "overdueCount": 0,
+      "unconfirmedCount": 8,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Ridge/West",
+      "status": "Phase 1 & 2 sitework 24% complete through Nov. Ostrich Properties filed two lawsuits Dec 21 (Hays & Caldwell) claiming a 1.514-ac fenced strip; Mona reviewing. LGI inspection expired Dec 21 and $572,200 remaining EM (deposits 2, 3 & 4) is due; Independence Title had not received funds as of Dec 23 afternoon and sent no Dec 24 receipt \u2014 holding LGI Subordinate DOT & Tri-Party signatures until full $582,200 is confirmed. Hays County confirmed Dec 24 (20% fee for prelim plan vs 80% final plat); Eren Ulusoy (Gray Civil) is OOO until Jan 4. NFA Series 2026 CABs Project Fund was $22.28M on 11/30 with Req #1 ($4.77M) submitted Dec 15 (~$17.50M pro forma; wire pending); The Ridge WC LP guarantees 2043 maturity shortfall capped at $35.52M.",
+      "needsConfirmation": [
+        "LGI wire receipt/amount & LGI signature on 3rd/4th Amendments",
+        "UMB wire confirmation for NFA Series 2026 Req #1 ($4.77M)",
+        "Ostrich Properties lawsuit answer deadlines & service waiver",
+        "Whether to ask HCISD for 2-week feasibility extension past Jan 4",
+        "UBank principal-reduction alignment with lot takedowns & Jan 12 Parklands MUD notice"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Confirm LGI wire & hold DOT/Tri-Party signatures until full $582,200 confirmed",
+          "due": "Dec 24",
+          "owner": "Bradley / Taylor / Mona",
+          "owners": [
+            "Bradley",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "LGI $572,200 earnest money wire & signed 4th Amendment",
+          "due": "Dec 24",
+          "owner": "LGI Homes",
+          "owners": [
+            "Bradley",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Decide on HCISD 2-week feasibility extension (ahead of Jan 4)",
+          "due": "Dec 30",
+          "owner": "Michael",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Curby grazing COI (before Jan 1), Ryan LLC parcel merge & CC Carlton Pay App #3 ($1.17M)",
+          "due": "Dec 31",
+          "owner": "Curby / Ryan LLC / CC Carlton",
+          "owners": [
+            "Michael",
+            "Monica"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "ABHR answer on Niederwald consent & bond election; Plateau wildlife plan (Jan 6)",
+          "due": "Jan 4\u20136",
+          "owner": "ABHR / Plateau Wildlife",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Pay The Ridge WC LP general liability renewal & respond to WTG gas easement redlines",
+          "due": "Jan 8",
+          "owner": "Brad / Monica / Mona",
+          "owners": [
+            "Monica",
+            "Michael"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Finalize 11.199-ac annexation feasibility report (using Dec 24 GMS numbers), Ostrich defense & COs 1\u20133 ($3.92M)",
+          "due": "Jan 12",
+          "owner": "Gray Civil / DBC / Parklands MUD",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "local-on-main",
+      "name": "Local on Main",
+      "location": "3811 N Main St",
+      "stage": "Construction",
+      "scale": "489 units \u00b7 under construction",
+      "nextMilestone": "Not set",
+      "milestoneTarget": "TBD",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 0,
+      "openOwedToUs": 0,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "status": "Model unit interiors in design. Taylor sent consolidated feedback to MP Studio and is awaiting Greystar input. Irrigation permit issued in November.",
+      "needsConfirmation": [
+        "Budget and construction schedule",
+        "Confirm whether 3811 N Main St (on Kimley-Horn invoices) is this site"
+      ],
+      "items": []
+    },
+    {
+      "id": "easton-park",
+      "name": "Local at Easton Park",
+      "location": "Austin \u00b7 Multifamily (Wilcap MF 4 LP)",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily \u00b7 $34.5M Bank OZK loan committed",
+      "nextMilestone": "Bank OZK $34.5M construction loan funding",
+      "milestoneTarget": "Late Jan 2027 (~Jan 20)",
+      "budgetSpent": "$9.5M / $62.8M (15%, Oct 2026)",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 4,
+      "openOwedToUs": 4,
+      "overdueCount": 0,
+      "unconfirmedCount": 3,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Easton%20Park%20Multifamily",
+      "status": "Permitted and closing $34.5M Bank OZK construction loan (target ~2 weeks after Mr. Cai visits Jan 4). Draft ALTA surveys (CBD, Jan 8) are the longest-lead item. Late Dec 24 updates: Michael confirmed to Erin Snider (Cohere Life) at 9:31 PM CT that both estoppel lots (8920 & 8921 Hillock Terrace) were paid Dec 21 ($608 total through Jan); Erin is OOO until Jan 4. Taylor Wilson and Taylor Hedrick (DBC) agreed Dec 24 to hold OZK org-chart response until after holidays once Harry's passport/ownership docs arrive. Encore payoff quote expires Dec 30.",
+      "needsConfirmation": [
+        "Exact Bank OZK closing date & position on recording City affordability covenants post-closing",
+        "Encore acquisition loan maturity (Aug 7, 2027 inferred)"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Refreshed Encore Bank payoff letter (current quote expires Dec 30)",
+          "due": "Dec 30",
+          "owner": "Encore Bank",
+          "owners": [
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Org docs, revised org chart (after holidays w/ passport) & DBC covenant/opinion letter to OZK/Parker Poe",
+          "due": "Early Jan",
+          "owner": "Taylor / DBC / Maple Armor",
+          "owners": [
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Draft ALTA surveys for both lots with Bank OZK comments",
+          "due": "Jan 8",
+          "owner": "CBD (Aaron Thomason)",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Carma Easton declarant estoppel & recorded repurchase subordination + HOA estoppel (Erin OOO til Jan 4)",
+          "due": "Early Jan",
+          "owner": "Carma Easton / Cohere Life",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Book City environmental pre-con & County pre-con/driveway permits",
+          "due": "Jan 2027",
+          "owner": "Harrison Hoog",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "frio",
+      "name": "Frio",
+      "location": "Austin \u00b7 1010 Concordia",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily (Phase F2 preserved)",
+      "nextMilestone": "Not set",
+      "milestoneTarget": "TBD",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 0,
+      "openOwedToUs": 0,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%201010%20Concordia%20%28Frio%29",
+      "status": "Site plan preserved. City (Chris Sapuppo) confirmed in writing that Phase F2 can be approved and built, likely with no fee change (Phase F1 expired Dec 5, 2026). City will release F2 when ready to pull permits.",
+      "needsConfirmation": [
+        "Final fee answer from Zach Whitaker (City of Austin)",
+        "Target date to pull building permits"
+      ],
+      "items": []
+    },
+    {
+      "id": "goodnight-ranch",
+      "name": "Dwell at Goodnight Ranch",
+      "location": "Austin \u00b7 Dwell at Goodnight Ranch (BTR)",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "BTR (178 site plan / 192 contract units; 12.4\u201314.0 ac)",
+      "nextMilestone": "First home delivery (model)",
+      "milestoneTarget": "Dec 2027 (Feasibility ends Mar 3)",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 23, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 7,
+      "overdueCount": 0,
+      "unconfirmedCount": 4,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Goodnight%20Ranch",
+      "status": "Under contract (PSA effective Nov 3, 2026; feasibility ends Mar 3, 2027; $200K additional EM due Mar 8). Preliminary plans went to Benchmark Dec 18 (review call offered Jan 7 or Jan 8). Jordan Cronin submitted title/survey objection on fence encroachment (exception 10.6); three Schedule C easements cleared by updated survey.",
+      "needsConfirmation": [
+        "Unit count (178 vs 192) & acreage (14.0 vs 12.4)",
+        "Whether PSA \u00a75.2.1 terminate-or-waive election (~Dec 20) was made",
+        "Whether seller will remove fence encroachment"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Preliminary plan review call (offsite grading & commercial tract)",
+          "due": "Jan 7",
+          "owner": "Benchmark (Jake Gillespie)",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Fence encroachment resolution (exception 10.6) & PSA \u00a75.2.1 confirmation",
+          "due": "Before Mar 3",
+          "owner": "Benchmark / Drenner (Jordan Cronin)",
+          "owners": [
+            "Michael"
+          ],
+          "critical": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Post-Closing Agreement response, pro forma title policy, RCLCO study & KT Civil pond/192-unit path",
+          "due": "Mar 3",
+          "owner": "Benchmark / Title / KT Civil",
+          "owners": [
+            "Michael"
+          ]
+        },
+        {
+          "direction": "We Owe",
+          "title": "Close out Dec 22 design meeting items",
+          "due": "Jan 2027",
+          "owner": "Zach Summers",
+          "owners": [
+            "Michael"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "harvest-ridge",
+      "name": "Local at Hutto",
+      "location": "Hutto \u00b7 Williamson Co.",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily \u00b7 $34.2M VeraBank loan planned",
+      "nextMilestone": "Construction start",
+      "milestoneTarget": "Mar \u2013 Apr 2027",
+      "budgetSpent": "Not tracked in Hub ($4.3M Encore loans closed)",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 3,
+      "openOwedToUs": 4,
+      "overdueCount": 0,
+      "unconfirmedCount": 3,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Harvest%20Ridge",
+      "status": "Predevelopment, selecting construction lender in January. VeraBank preliminary terms (up to $34.15M / 53% LTC, SOFR + 300) went to committee and Taylor confirmed terms work. Building permits remain open, Drenner is preparing Hutto impact fee challenge, and Oncor easement needs notarized originals. Lift station CSA Phase 2 deposit ($296,010.30 backstop) due Feb 1.",
+      "needsConfirmation": [
+        "VeraBank credit committee decision",
+        "City of Hutto building permit issuance (Nov 4 target passed)",
+        "Whether Dec 31 Veritas term sheet expiry will be extended"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Decide whether to request Veritas term sheet extension",
+          "due": "Dec 31",
+          "owner": "Michael / Taylor",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "Choose construction lender & deliver notarized Oncor easement originals",
+          "due": "Jan 2027",
+          "owner": "Taylor / Michael / Olsson",
+          "owners": [
+            "Taylor",
+            "Michael"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "VeraBank committee term sheet, corrected Olsson Amendment 4, Drenner call & Hutto permits",
+          "due": "Jan 2027",
+          "owner": "VeraBank / Olsson / Drenner / Hutto",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "mlk-tannehill",
+      "name": "Avenue at MLK",
+      "location": "East Austin",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily \u00b7 $10.0M PSA (Southwest Key)",
+      "nextMilestone": "Inspection Period ends",
+      "milestoneTarget": "Nov 16, 2027 (Closing Dec 16, 2027)",
+      "budgetSpent": "$130K earnest money wired Dec 23",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 4,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Local%20at%20MLK",
+      "status": "Rezoning is the primary workstream. PSA executed Dec 21 with Southwest Key at $10.0M ($10K feasibility deposits Apr/Jun/Aug/Oct 2027; $100K Nov 23; closing Dec 16, 2027). Brad Hite confirmed the $130,000 earnest money wire went out Dec 23, but Independence Title (Gay Heavilin) has not yet sent receipt confirmation as of Dec 24 evening. On Dec 24, Michael confirmed to Harrison Hudson (Kimley-Horn) to staff Bradley's team on the signed Survey & Due Diligence proposal.",
+      "needsConfirmation": [
+        "Independence Title receipt confirmation of $130,000 earnest money",
+        "Whether Kimley-Horn Oct 1 survey/DD fees still hold & crew mobilization date"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Independence Title confirmation of $130,000 earnest money & seller existing survey/DD",
+          "due": "Dec 24",
+          "owner": "Independence Title / Southwest Key",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "critical": true,
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Title commitment (10 days after Dec 21 PSA Effective Date)",
+          "due": "Dec 31",
+          "owner": "Seller / Independence Title",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn7d": true,
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Confirm Oct 1 survey/DD fees & crew schedule",
+          "due": "Jan 4",
+          "owner": "Kimley-Horn (Harrison Hudson)",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "We Owe",
+          "title": "First development status report to seller",
+          "due": "Feb 19",
+          "owner": "Michael",
+          "owners": [
+            "Michael"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ridge-central",
+      "name": "Ridge Central",
+      "location": "Hays & Caldwell Co. \u00b7 Camino Real MUD No. 1",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "1,611-lot concept plan (Camino Real MUD No. 1)",
+      "nextMilestone": "Gray Civil concept plan revision",
+      "milestoneTarget": "TBD",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 0,
+      "openOwedToUs": 1,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Ridge/Ridge%20Central",
+      "status": "Roy Bechtol delivered the 1,611-lot concept plan on Dec 21. Michael signed Gray Civil's proposal Dec 22 and met Roy Dec 23. Gray Civil will revise to meet the Camino Real Development Agreement (adding collector roads), after which Roy will assemble one unified overall exhibit for The Ridge.",
+      "needsConfirmation": [
+        "Target delivery date for Gray Civil revised concept plan",
+        "Unified overall exhibit timing for The Ridge"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Revised concept plan adding collector roads per Camino Real DA",
+          "due": "Jan 2027",
+          "owner": "Gray Civil",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "ridge-east",
+      "name": "Ridge East",
+      "location": "Hays & Caldwell Co. \u00b7 Camino Real MUD No. 1",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Master-planned land (45/50/60 ft lots; ~$4M Ph 2 amenities)",
+      "nextMilestone": "Phase 1 final plat",
+      "milestoneTarget": "2027 (Construction 18+ mos out)",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 24, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 6,
+      "overdueCount": 0,
+      "unconfirmedCount": 3,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Ridge/East",
+      "status": "Entitlement stage (construction 18+ months out). Michael approved Dec 23 shifting preliminary plat to 45, 50, and 60 ft lots; Gray Civil is updating and BOE is revising the TIA for added Phase 1 lots. MF/commercial layout selected Option 2 (moving ~12 ac MF in Block V to commercial). Norris park exhibits under review and Roy Bechtol exploring an upgraded amenity center concept. HCISD land swap closing (~49.86 ac for ~51.28 ac) estimated Feb 3.",
+      "needsConfirmation": [
+        "Whether TxDOT requires neighbor ROW for SH 21 right turn lane",
+        "Updated Phase 1 lot count & TIA turnaround from BOE Services",
+        "Plum Creek Conservation District easement board agenda timing"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Comments to Norris on revised park & amenity exhibits",
+          "due": "Jan 4",
+          "owner": "Michael / Bradley / Sae",
+          "owners": [
+            "Michael",
+            "Bradley",
+            "Sae"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "SH 21 right turn lane ROW answer & updated TIA / 45-50-60 ft prelim plat",
+          "due": "Jan 4+",
+          "owner": "BOE Services / Gray Civil",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "the-jacob",
+      "name": "Jacob",
+      "location": "Austin \u00b7 Braker Lane",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily (SP-2023-0511C approved)",
+      "nextMilestone": "Donley Drive offsite wastewater easement meeting",
+      "milestoneTarget": "Early Jan 2027",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 1,
+      "overdueCount": 0,
+      "unconfirmedCount": 1,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Braker%20Lane%20%28Jacob%29",
+      "status": "Site plan SP-2023-0511C approved with fees pending. Primary open item is the offsite wastewater alignment through Donley Drive properties. Harrison Hudson (Kimley-Horn, OOO until Jan 4) is setting an early-January meeting with Berry and neighboring owners. Avison Young has the offering package.",
+      "needsConfirmation": [
+        "Exact date for Donley Drive easement owner meeting"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "Schedule Donley Drive easement meeting with Berry & neighboring owners",
+          "due": "Jan 15",
+          "owner": "Kimley-Horn (Harrison Hudson)",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "wildhorse",
+      "name": "Local at Wildhorse",
+      "location": "Austin \u00b7 Multifamily",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Vertical multifamily \u00b7 $6.2M equity \u00b7 $44.8M debt planned",
+      "nextMilestone": "Construction complete (target Q3 2028)",
+      "milestoneTarget": "Jul 2028",
+      "budgetSpent": "Not tracked in Hub ($4.5M Encore loan closed)",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 2,
+      "openOwedToUs": 0,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Wildhorse%20Multifamily",
+      "status": "Shovel-ready predevelopment, raising capital. Site plan SP-2023-0418C is valid through Feb 29, 2029. Encore issued replacement LOC No. 3179 (acknowledged by City Dec 16). Both signed Veritas term sheets expire Dec 31 with no extension request found in sent mail. Maple Armor quarterly interest due Jan 1.",
+      "needsConfirmation": [
+        "Whether to extend Dec 31 Veritas term sheets",
+        "Construction lender & equity closing schedule"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Decide on Veritas term sheet extension & Maple Armor Jan 1 quarterly payment/update",
+          "due": "Dec 31 \u2013 Jan 1",
+          "owner": "Michael / Taylor",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "dueIn7d": true,
+          "dueIn30d": true
+        }
+      ]
+    },
+    {
+      "id": "wilson-tower",
+      "name": "Wilson Tower",
+      "location": "Downtown Austin \u00b7 410 E 5th St",
+      "stage": "Entitlement & Predevelopment",
+      "scale": "Downtown vertical tower (site plan approved)",
+      "nextMilestone": "SXSW 2027 use of 410 E 5th lot",
+      "milestoneTarget": "Mar 13, 2027",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 0,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "dataRoom": "https://www.dropbox.com/work/michaell@clarkwilsonbuilder.com/CWB-WilsonCapital/Data%20Room%20-%20Wilson%20Tower",
+      "status": "Site plan approved, fees pending. Avison Young brought hotel developer Lowe (~$600K/key basis, little/no land value); Taylor is considering while remaining open to other offers.",
+      "needsConfirmation": [
+        "Taylor decision on Lowe hotel proposal vs alternative offers",
+        "SXSW 2027 lot activation agreement terms"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Evaluate Lowe hotel proposal via Avison Young",
+          "due": "Jan 2027",
+          "owner": "Taylor",
+          "owners": [
+            "Taylor"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "georgetown-btr",
+      "name": "Georgetown BTR",
+      "location": "Georgetown \u00b7 SH 195",
+      "stage": "Underwriting",
+      "scale": "Build-to-rent underwriting",
+      "nextMilestone": "City of Georgetown utility evaluation",
+      "milestoneTarget": "Mar 17, 2027 (est.)",
+      "budgetSpent": "Not tracked in Hub",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 1,
+      "openOwedToUs": 1,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "status": "Water and sewer feasibility stage. Kimley-Horn submitted the SH 195 utility evaluation to City of Georgetown on Dec 17 (~90-day review). Optional City capacity analysis would cost $4K\u2013$6K (up to $15K).",
+      "needsConfirmation": [
+        "Whether to authorize optional City capacity analysis ($4K\u2013$15K)",
+        "Final utility evaluation turnaround date"
+      ],
+      "items": [
+        {
+          "direction": "Owed to Us",
+          "title": "City of Georgetown SH 195 utility evaluation (~90 days from Dec 17)",
+          "due": "Mar 17",
+          "owner": "City of Georgetown / Kimley-Horn",
+          "owners": [
+            "Michael"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-pursuits",
+      "name": "Other Pursuits",
+      "location": "Austin Metro \u00b7 Deal Pipeline",
+      "stage": "Underwriting",
+      "scale": "8 active land & BTR pursuits",
+      "nextMilestone": "Cypress Valley Ranch pricing follow-up",
+      "milestoneTarget": "Jan 15, 2027",
+      "budgetSpent": "Underwriting",
+      "lastUpdated": "Dec 22, 2026",
+      "openWeOwe": 2,
+      "openOwedToUs": 5,
+      "overdueCount": 0,
+      "unconfirmedCount": 2,
+      "status": "Active sites under review: Krause tract at CR 260 & Enclave (Upward Communities), Pearson Ranch BTR, Piney Flats, Shifflett in Marble Falls, Guadalupe Bend, Warner Ranch, Avant 2,300-ac Georgetown, and Parmer & Yager (300-unit Austin ETJ BTR via Luke Boykin / Lee & Associates).",
+      "needsConfirmation": [
+        "Cypress Valley Ranch mid-January pricing response",
+        "Pass/proceed call on Piney Flats & Shifflett"
+      ],
+      "items": [
+        {
+          "direction": "We Owe",
+          "title": "Pearson Ranch BTR seller follow-up (Zach) & Piney Flats / Shifflett pass decision",
+          "due": "Jan 2027",
+          "owner": "Michael / Taylor / Zach",
+          "owners": [
+            "Michael",
+            "Taylor"
+          ],
+          "dueIn30d": true
+        },
+        {
+          "direction": "Owed to Us",
+          "title": "Cypress Valley Ranch pricing (Jan 15), Krause $5/SF, Upward Enclave/San Marcos, Guadalupe Bend & Avant 2,300-ac",
+          "due": "Jan 15+",
+          "owner": "Risewell / Quest / Upward / Gold Tier",
+          "owners": [
+            "Michael"
+          ],
+          "dueIn30d": true
+        }
+      ]
+    }
+  ],
+  "MUD_SUMMARY": [
+    {
+      "mud": "Atlas Ranch MUD No. 1",
+      "project": "Atlas Ranch (Jarrell / WilCo)",
+      "team": "ABHR / Jones-Heroy",
+      "latest": "Dec 16, 2026 \u2014 Accepted Ph 1 Sec 1 (225 lots); dropped WilCo road & WWTP permit transfer conditions; SF connections cleared",
+      "next": "TBD (not noticed yet)",
+      "funding": "Forward funding not yet closed; decide $24.5M acquisition basis allocation to MUD rights"
+    },
+    {
+      "mud": "Chisholm MUD No. 1",
+      "project": "Blue Sky Lockhart (Caldwell Co.)",
+      "team": "ABHR / Jones-Heroy / Kimley-Horn",
+      "latest": "Nov 10, 2026 (Dec 1 & Dec 17 cancelled on quorum)",
+      "next": "Tue Jan 5, 2027, 12:00 PM CT at ABHR (reports due Mon Jan 4)",
+      "funding": "NFA Series 2026 CABs ($22.35M par): $7.22M Project Fund (11/30); Req #6 ($4.21M) sent Dec 1 (~$3.01M pro forma); no developer guaranty"
+    },
+    {
+      "mud": "Parklands MUD No. 1",
+      "project": "Ridge West (Hays & Caldwell Co.)",
+      "team": "ABHR / Gray Civil",
+      "latest": "Dec 8, 2026 (tax rate, billing, Ph 1/2 eng, Goforth NSSA, 11.199-ac annexation)",
+      "next": "Tue Jan 12, 2027, 1:00 PM CT at ABHR (target 2nd Tue; agenda pending)",
+      "funding": "NFA Series 2026 CABs ($32.8M par): $22.28M Project Fund (11/30); Req #1 ($4.77M) sent Dec 15 (~$17.50M pro forma); $35.52M maturity guaranty cap"
+    }
+  ],
+  "COURT_BY_ITEM": {
+    "atlas-ranch:0": "Michael",
+    "atlas-ranch:1": "Michael",
+    "atlas-ranch:2": "Michael",
+    "atlas-ranch:3": "Developer Engineer",
+    "atlas-ranch:4": "Michael",
+    "atlas-ranch:5": "Michael",
+    "atlas-ranch:6": "Developer Engineer",
+    "atlas-ranch:7": "MUD Engineer",
+    "blue-sky:0": "Sae",
+    "blue-sky:1": "Michael",
+    "blue-sky:2": "Developer Engineer",
+    "blue-sky:3": "Developer Legal",
+    "blue-sky:4": "Developer Legal",
+    "blue-sky:5": "Developer Legal",
+    "ridge-west:0": "Bradley",
+    "ridge-west:1": "Developer Legal",
+    "ridge-west:2": "Michael",
+    "ridge-west:3": "Monica",
+    "ridge-west:4": "MUD Legal",
+    "ridge-west:5": "Developer Legal",
+    "ridge-west:6": "MUD Engineer",
+    "easton-park:0": "Taylor",
+    "easton-park:1": "Taylor",
+    "easton-park:2": "Developer Engineer",
+    "easton-park:3": "Developer Legal",
+    "easton-park:4": "Developer Engineer",
+    "goodnight-ranch:0": "Developer Engineer",
+    "goodnight-ranch:1": "Developer Legal",
+    "goodnight-ranch:2": "Developer Legal",
+    "goodnight-ranch:3": "Michael",
+    "harvest-ridge:0": "Taylor",
+    "harvest-ridge:1": "Taylor",
+    "harvest-ridge:2": "Taylor",
+    "mlk-tannehill:0": "Developer Legal",
+    "mlk-tannehill:1": "Developer Legal",
+    "mlk-tannehill:2": "Developer Engineer",
+    "mlk-tannehill:3": "Michael",
+    "ridge-central:0": "Developer Engineer",
+    "ridge-east:0": "Michael",
+    "ridge-east:1": "Developer Engineer",
+    "the-jacob:0": "Developer Engineer",
+    "wildhorse:0": "Taylor",
+    "wilson-tower:0": "Taylor",
+    "georgetown-btr:0": "Developer Engineer",
+    "other-pursuits:0": "Michael",
+    "other-pursuits:1": "Michael"
+  }
+}
