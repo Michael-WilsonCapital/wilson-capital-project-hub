@@ -32,7 +32,7 @@ const CAPITAL_ROWS = [
   ["Other active projects", "No equity on file", "No closed debt on file", "—"],
 ];
 
-const BAR_COLORS = ["#C8A878", "#D4BA96", "#B8966C", "#A1A6B0", "#C8A878", "#D4BA96", "#B8966C", "#A1A6B0", "#C8A878"];
+const BAR_COLORS = ["#BDA588", "#AC8D68", "#173E62", "#66717A", "#BDA588", "#AC8D68", "#173E62", "#66717A", "#BDA588"];
 
 function isCritical(item: PendingItem): boolean {
   return item.critical || item.priority === "Critical";
@@ -446,7 +446,7 @@ function CourtFilterBar({
         <button
           key={pill.value}
           type="button"
-          className={`chip${filter === pill.value ? " active" : ""}`}
+          className={`chip${filter === pill.value ? " active" : ""}${pill.value === "Overdue" ? " overdue" : ""}${pill.value === "Critical" ? " critical" : ""}`}
           onClick={() => onChange(pill.value)}
         >
           {pill.label}
@@ -831,7 +831,7 @@ function HomeView({
                     <div className="status-copy">{project.status}</div>
                     <div className="project-foot">
                       <span>Next: {project.nextMilestone} ({project.milestoneTarget})</span>
-                      <span style={{ color: late ? "var(--overdue)" : "var(--sand)" }}>{late ? `${late} late · ` : ""}{open.length} open</span>
+                      <span style={{ color: late ? "var(--overdue)" : "var(--navy)" }}>{late ? `${late} late · ` : ""}{open.length} open</span>
                     </div>
                   </div>
                 </button>
@@ -1494,7 +1494,7 @@ function ProjectView({
           <h2>Current Status</h2>
           <button type="button" className="btn" onClick={() => setEditing(editingProject ? null : `proj-${project.id}`)}>{editingProject ? "Close" : "Edit project"}</button>
         </div>
-        <p className="lede" style={{ color: "var(--cream)" }}>{project.status}</p>
+        <p className="lede" style={{ color: "var(--body)" }}>{project.status}</p>
         {project.notes ? <p className="caption">{project.notes}</p> : null}
         {project.contacts ? <p className="caption">Contacts: {project.contacts}</p> : <p className="caption">No contacts on file yet.</p>}
         {project.dataRoom ? <p><a href={project.dataRoom} target="_blank" rel="noreferrer">{project.name} — Dropbox Data Room</a></p> : <p className="caption">No Dropbox data room on file.</p>}
