@@ -1184,11 +1184,7 @@ function ProjectView({
         <h1 className="page-title">{project.name}</h1>
         <p className="lede">{project.location} · {project.scale} · Updated {project.lastUpdated}</p>
       </div>
-      {project.imageSrc ? (
-        <div className={`hero media ${project.imageFit}`}>
-          <img src={project.imageSrc} alt={project.imageAlt ?? project.name} />
-        </div>
-      ) : null}
+      <ProjectGallery project={project} />
       <section className="panel">
         <div className="metrics">
           <div className="metric"><div className="k">Stage</div><div className="v">{project.stage}</div></div>
@@ -1259,6 +1255,84 @@ function ProjectView({
       />
       <DeadlinesView hub={hub} query="" setQuery={() => undefined} dlWindow="All" setDlWindow={() => undefined} editing={editing} setEditing={setEditing} onReload={onReload} flash={flash} navigate={navigate} projectId={project.id} />
       <ContractsView hub={hub} query="" setQuery={() => undefined} contractCat="All" setContractCat={() => undefined} editing={editing} setEditing={setEditing} onReload={onReload} flash={flash} navigate={navigate} projectId={project.id} />
+    </>
+  );
+}
+
+type GalleryImage = { src: string; alt: string; caption: string };
+
+function projectGallery(project: ProjectRecord): GalleryImage[] {
+  if (project.id === "ridge-west" || project.id === "ridge-east") {
+    const masterCaption = project.id === "ridge-west" ? "Ridge West — Community Concept Plan" : "Ridge East — Master Plan";
+    const masterSrc = project.imageSrc ?? (project.id === "ridge-west" ? "/images/proj-ridge-west.jpg" : "/images/proj-ridge-east.jpg");
+    return [
+      {
+        src: "/images/proj-ridge-central.jpg",
+        alt: "The Ridge overall community concept plan",
+        caption: "The Ridge — Overall Concept Plan",
+      },
+      {
+        src: masterSrc,
+        alt: project.imageAlt ?? masterCaption,
+        caption: masterCaption,
+      },
+    ];
+  }
+  if (!project.imageSrc) return [];
+  const caption = project.id === "ridge-central" ? "The Ridge — Overall Concept Plan" : project.name;
+  return [{ src: project.imageSrc, alt: project.imageAlt ?? caption, caption }];
+}
+
+function ProjectGallery({ project }: { project: ProjectRecord }) {
+  const images = projectGallery(project);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const dual = images.length > 1;
+
+  useEffect(() => {
+    setOpenIndex(null);
+  }, [project.id]);
+
+  useEffect(() => {
+    if (openIndex === null) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenIndex(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [openIndex]);
+
+  if (!images.length) return null;
+
+  return (
+    <>
+      <div className={dual ? "plan-grid" : "plan-single"}>
+        {images.map((image, index) => (
+          <figure key={image.src} className="plan-card">
+            <button
+              type="button"
+              className="hero media contain plan-open"
+              onClick={() => setOpenIndex(index)}
+              aria-label={`Open ${image.caption} full screen`}
+            >
+              <img src={image.src} alt={image.alt} />
+            </button>
+            <figcaption>{image.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      {openIndex !== null ? (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={images[openIndex].caption} onClick={() => setOpenIndex(null)}>
+          <button type="button" className="lightbox-close" onClick={() => setOpenIndex(null)} aria-label="Close full screen plan">
+            ×
+          </button>
+          <img
+            src={images[openIndex].src}
+            alt={images[openIndex].alt}
+            onClick={(event) => event.stopPropagation()}
+          />
+          <p>{images[openIndex].caption}</p>
+        </div>
+      ) : null}
     </>
   );
 }
