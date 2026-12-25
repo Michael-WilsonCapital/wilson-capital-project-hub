@@ -1,0 +1,37 @@
+import { requireIdentity, requireTeamRole } from "../../cursor/identity";
+import type { DataScope, ViewerInfo } from "./types";
+
+export async function requireHubViewer(request: Request): Promise<
+  | { ok: true; name: string; sub: string; scope: DataScope; viewer: ViewerInfo }
+  | { ok: false; response: Response }
+> {
+  const identity = await requireIdentity(request);
+  if (identity instanceof Response) return { ok: false, response: identity };
+
+  if (identity.kind === "person" || identity.kind === "key") {
+    if (identity.appVisibility === "team") {
+      const allowed = requireTeamRole(identity, ["admin", "member", "service"]);
+      if (allowed instanceof Response) return { ok: false, response: allowed };
+    }
+  }
+
+  const name =
+    identity.kind === "key"
+      ? identity.name || "Team service"
+      : identity.name || identity.email || "Team member";
+
+  return {
+    ok: true,
+    name,
+    sub: identity.sub,
+    scope: identity.stage === "preview" ? "preview" : "production",
+    viewer: { name, simulated: identity.simulated },
+  };
+}
+
+export function json(data: unknown, status = 200): Response {
+  return Response.json(data, {
+    status,
+    headers: { "cache-control": "private, no-store" },
+  });
+}
