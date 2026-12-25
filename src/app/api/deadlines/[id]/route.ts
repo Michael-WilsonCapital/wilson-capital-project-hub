@@ -1,3 +1,4 @@
+import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { json, requireHubViewer } from "@/lib/viewer";
@@ -48,6 +49,18 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     ],
   );
   await bumpRevision(viewer.scope);
+  const nextCourt = body.court !== undefined ? String(body.court) : String(row.court ?? "");
+  const nextDone = body.done !== undefined ? Boolean(body.done) : Boolean(row.done);
+  await notifyHubAlert({
+    actor: viewer.name,
+    actorEmail: viewer.email,
+    action: nextDone && !Boolean(row.done) ? "checked_off" : nextCourt !== String(row.court ?? "") ? "court_changed" : "updated",
+    project: body.projectName !== undefined ? String(body.projectName) : String(row.project_name ?? ""),
+    title: body.title !== undefined ? String(body.title).trim() || String(row.title) : String(row.title ?? ""),
+    court: nextCourt,
+    dueDate: body.date !== undefined ? String(body.date) : String(row.date_label ?? ""),
+    critical: body.critical !== undefined ? Boolean(body.critical) : Boolean(row.critical),
+  });
   return json({ saved: true });
 }
 
@@ -56,11 +69,28 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   if (!viewer.ok) return viewer.response;
   await ensureSeeded(viewer.scope);
   const { id } = await context.params;
+  const existing = await sql<Record<string, unknown>>(
+    "select * from deadlines where scope = $1 and id = $2",
+    [viewer.scope, id],
+  );
   await sql(
     `update deadlines set archived = true, updated_at = $3, updated_by = $4, updated_by_sub = $5
      where scope = $1 and id = $2`,
     [viewer.scope, id, new Date().toISOString(), viewer.name, viewer.sub],
   );
   await bumpRevision(viewer.scope);
+  const row = existing[0];
+  if (row) {
+    await notifyHubAlert({
+      actor: viewer.name,
+      actorEmail: viewer.email,
+      action: "updated",
+      project: String(row.project_name ?? ""),
+      title: String(row.title ?? ""),
+      court: String(row.court ?? ""),
+      dueDate: String(row.date_label ?? ""),
+      critical: Boolean(row.critical),
+    });
+  }
   return json({ saved: true });
 }

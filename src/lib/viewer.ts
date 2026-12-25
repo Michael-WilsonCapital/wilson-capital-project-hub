@@ -2,7 +2,7 @@ import { requireIdentity, requireTeamRole } from "../../cursor/identity";
 import type { DataScope, ViewerInfo } from "./types";
 
 export async function requireHubViewer(request: Request): Promise<
-  | { ok: true; name: string; sub: string; scope: DataScope; viewer: ViewerInfo }
+  | { ok: true; name: string; email: string; sub: string; scope: DataScope; viewer: ViewerInfo }
   | { ok: false; response: Response }
 > {
   const identity = await requireIdentity(request);
@@ -15,14 +15,16 @@ export async function requireHubViewer(request: Request): Promise<
     }
   }
 
+  const email = identity.kind === "person" ? identity.email : "";
   const name =
     identity.kind === "key"
       ? identity.name || "Team service"
-      : identity.name || identity.email || "Team member";
+      : identity.name || email || "Team member";
 
   return {
     ok: true,
     name,
+    email,
     sub: identity.sub,
     scope: identity.stage === "preview" ? "preview" : "production",
     viewer: { name, simulated: identity.simulated },

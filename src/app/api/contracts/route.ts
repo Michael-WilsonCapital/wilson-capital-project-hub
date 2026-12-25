@@ -1,3 +1,4 @@
+import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { json, requireHubViewer } from "@/lib/viewer";
@@ -54,5 +55,14 @@ export async function POST(request: Request) {
     ],
   );
   await bumpRevision(viewer.scope);
+  await notifyHubAlert({
+    actor: viewer.name,
+    actorEmail: viewer.email,
+    action: "added",
+    project: projects[0].name,
+    title: name,
+    court: "",
+    dueDate: String(body.deadline ?? "").trim(),
+  });
   return json({ id, saved: true });
 }

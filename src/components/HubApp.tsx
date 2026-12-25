@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { courtLabel, formatCt } from "@/lib/format";
+import { courtLabel, formatStamp } from "@/lib/format";
 import {
   COURT_CHOICES,
   STAGE_ORDER,
@@ -17,6 +17,10 @@ import {
 
 type NavView = "overview" | "pending" | "deadlines" | "contracts" | `court-${CourtChoice}` | `proj-${string}`;
 type StageFilter = "All" | Stage;
+type QuickFilter = "All" | "Critical" | "Overdue" | CourtChoice;
+type AddKind = "pending" | "deadline" | "note";
+
+const OTHER_COURTS = COURT_CHOICES.filter((court) => court !== "Michael" && court !== "Taylor");
 
 const CAPITAL_ROWS = [
   ["Atlas Ranch", "$16.0M (2026)", "Encore land loan $26.0M, closed", "Not closed. $24.5M basis allocation still to decide"],
@@ -28,7 +32,31 @@ const CAPITAL_ROWS = [
   ["Other active projects", "No equity on file", "No closed debt on file", "—"],
 ];
 
-const BAR_COLORS = ["#C8A878", "#D4BA96", "#38A89D", "#8FA6B8", "#B8966C", "#C8A878", "#D4BA96", "#38A89D", "#8FA6B8"];
+const BAR_COLORS = ["#C8A878", "#D4BA96", "#B8966C", "#A1A6B0", "#C8A878", "#D4BA96", "#B8966C", "#A1A6B0", "#C8A878"];
+
+function isCritical(item: PendingItem): boolean {
+  return item.critical || item.priority === "Critical";
+}
+
+function urgencyRank(item: PendingItem): number {
+  if (isCritical(item)) return 0;
+  if (item.overdue) return 1;
+  if (item.dueIn7d) return 2;
+  if (item.dueIn30d) return 3;
+  return 4;
+}
+
+function sortByUrgency(items: PendingItem[]): PendingItem[] {
+  return [...items].sort((a, b) => urgencyRank(a) - urgencyRank(b) || a.due.localeCompare(b.due) || a.title.localeCompare(b.title));
+}
+
+function matchesQuickFilter(item: PendingItem, filter: QuickFilter): boolean {
+  if (item.done) return false;
+  if (filter === "All") return true;
+  if (filter === "Critical") return isCritical(item);
+  if (filter === "Overdue") return item.overdue;
+  return item.court === filter;
+}
 
 async function api(path: string, init?: RequestInit) {
   const response = await fetch(path, {
@@ -60,6 +88,8 @@ export function HubApp() {
   const [showDone, setShowDone] = useState(false);
   const [dlWindow, setDlWindow] = useState("All");
   const [contractCat, setContractCat] = useState<"All" | ContractCategory>("All");
+  const [quickFilter, setQuickFilter] = useState<QuickFilter>("All");
+  const [addOpen, setAddOpen] = useState(false);
 
   editingRef.current = editing;
 
@@ -125,11 +155,12 @@ export function HubApp() {
   }, [projects]);
 
   const patchPending = async (id: string, body: Record<string, unknown>, message = "Saved") => {
+    const stamp = { updatedAt: new Date().toISOString(), updatedBy: hub?.viewer.name || "Team member" };
     setHub((prev) =>
       prev
         ? {
             ...prev,
-            pending: prev.pending.map((item) => (item.id === id ? ({ ...item, ...optimisticPending(body) } as PendingItem) : item)),
+            pending: prev.pending.map((item) => (item.id === id ? ({ ...item, ...optimisticPending(body), ...stamp } as PendingItem) : item)),
           }
         : prev,
     );
@@ -174,9 +205,12 @@ export function HubApp() {
 
   return (
     <div className="app">
-      <button type="button" className="brand-bar" onClick={() => navigate("overview")} aria-label="Wilson Capital, go to Home">
-        <img src="/images/wc-logo-padded.png" alt="Wilson Capital logo" />
-      </button>
+      <header className="brand-bar">
+        <button type="button" className="brand-home" onClick={() => navigate("overview")} aria-label="Wilson Capital, go to Home">
+          <img src="/images/wc-logo-padded.png" alt="Wilson Capital logo" />
+        </button>
+        <button type="button" className="btn header-add" onClick={() => setAddOpen(true)}>+ Add</button>
+      </header>
 
       <div className="shell">
         <div className="mobile-nav">
@@ -235,6 +269,23 @@ export function HubApp() {
         </aside>
 
         <main className="main">
+          <CourtFilterBar
+            filter={quickFilter}
+            pending={pending}
+            onChange={setQuickFilter}
+          />
+          {quickFilter !== "All" ? (
+            <FilteredQueue
+              filter={quickFilter}
+              hub={hub}
+              editing={editing}
+              setEditing={setEditing}
+              onPatch={patchPending}
+              onReload={() => load(true)}
+              flash={flash}
+              navigate={navigate}
+            />
+          ) : null}
           {error ? <section className="panel"><p className="lede">{error}</p></section> : null}
           {view === "overview" ? (
             <HomeView
@@ -247,6 +298,7 @@ export function HubApp() {
               setLayout={setLayout}
               courtCounts={courtCounts}
               navigate={navigate}
+              quickFilter={quickFilter}
               pendingRow={(item) => (
                 <PendingRow
                   key={item.id}
@@ -352,7 +404,236 @@ export function HubApp() {
           </p>
         </main>
       </div>
+      {addOpen ? (
+        <QuickAddModal
+          projects={projects}
+          onClose={() => setAddOpen(false)}
+          onAdded={async (message) => {
+            setAddOpen(false);
+            flash(message);
+            await load(true);
+          }}
+        />
+      ) : null}
       {toast ? <div className="toast">{toast}</div> : null}
+    </div>
+  );
+}
+
+function CourtFilterBar({
+  filter,
+  pending,
+  onChange,
+}: {
+  filter: QuickFilter;
+  pending: PendingItem[];
+  onChange: (value: QuickFilter) => void;
+}) {
+  const open = pending.filter((item) => !item.done);
+  const countFor = (value: QuickFilter) => open.filter((item) => matchesQuickFilter(item, value)).length;
+  const pills: { value: QuickFilter; label: string }[] = [
+    { value: "All", label: "All" },
+    { value: "Michael", label: "Michael" },
+    { value: "Taylor", label: "Taylor" },
+    { value: "Overdue", label: "Overdue" },
+    { value: "Critical", label: "Critical" },
+    ...OTHER_COURTS.map((court) => ({ value: court, label: court })),
+  ];
+  return (
+    <div className="court-filter" role="toolbar" aria-label="My Court quick filter">
+      <span className="label">My Court</span>
+      {pills.map((pill) => (
+        <button
+          key={pill.value}
+          type="button"
+          className={`chip${filter === pill.value ? " active" : ""}`}
+          onClick={() => onChange(pill.value)}
+        >
+          {pill.label}
+          <span className="count">{countFor(pill.value)}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function FilteredQueue({
+  filter,
+  hub,
+  editing,
+  setEditing,
+  onPatch,
+  onReload,
+  flash,
+  navigate,
+}: {
+  filter: QuickFilter;
+  hub: HubSnapshot;
+  editing: string | null;
+  setEditing: (value: string | null) => void;
+  onPatch: (id: string, body: Record<string, unknown>, message?: string) => Promise<void>;
+  onReload: () => Promise<void>;
+  flash: (message: string) => void;
+  navigate: (view: NavView) => void;
+}) {
+  const rows = sortByUrgency(hub.pending.filter((item) => matchesQuickFilter(item, filter)));
+  const title =
+    filter === "Overdue"
+      ? "Overdue across all projects"
+      : filter === "Critical"
+        ? "Critical across all projects"
+        : `${filter}'s court across all projects`;
+  return (
+    <section className="panel">
+      <h2>{title}</h2>
+      <p className="caption">{rows.length} open item{rows.length === 1 ? "" : "s"}, sorted by urgency and due date.</p>
+      <div>
+        {rows.length ? rows.map((item) => (
+          <PendingRow
+            key={item.id}
+            item={item}
+            projects={hub.projects}
+            showProject
+            editing={editing === item.id}
+            setEditing={setEditing}
+            onPatch={onPatch}
+            onOpenProject={(id) => navigate(`proj-${id}`)}
+            onArchive={async () => {
+              await api(`/api/pending/${encodeURIComponent(item.id)}`, { method: "DELETE" });
+              flash("Item archived");
+              await onReload();
+            }}
+          />
+        )) : <p className="caption">No open items match this filter.</p>}
+      </div>
+    </section>
+  );
+}
+
+function QuickAddModal({
+  projects,
+  onClose,
+  onAdded,
+}: {
+  projects: ProjectRecord[];
+  onClose: () => void;
+  onAdded: (message: string) => Promise<void>;
+}) {
+  const [kind, setKind] = useState<AddKind>("pending");
+  const [projectId, setProjectId] = useState(projects[0]?.id ?? "");
+  const [title, setTitle] = useState("");
+  const [court, setCourt] = useState<CourtChoice>("Michael");
+  const [due, setDue] = useState("");
+  const [critical, setCritical] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
+  const selected = projects.find((project) => project.id === projectId) ?? projects[0];
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  return (
+    <div className="modal-backdrop" onClick={onClose}>
+      <form
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Add a pending item, deadline, or note"
+        onClick={(event) => event.stopPropagation()}
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!title.trim() || !selected) return;
+          setSaving(true);
+          setError("");
+          const request =
+            kind === "deadline"
+              ? api("/api/deadlines", {
+                  method: "POST",
+                  body: JSON.stringify({
+                    title: title.trim(),
+                    projectId: selected.id,
+                    projectName: selected.name,
+                    date: due.trim() || "TBD",
+                    court,
+                    stage: selected.stage,
+                    window: "30d",
+                    note: "",
+                  }),
+                })
+              : api("/api/pending", {
+                  method: "POST",
+                  body: JSON.stringify({
+                    title: title.trim(),
+                    projectId: selected.id,
+                    court,
+                    due: due.trim(),
+                    direction: "We Owe",
+                    priority: critical ? "Critical" : "Normal",
+                    critical,
+                    notes: kind === "note" ? title.trim() : "",
+                    kind,
+                  }),
+                });
+          void request
+            .then(async () => {
+              await onAdded(kind === "deadline" ? "Deadline added" : kind === "note" ? "Note added" : "Item added");
+            })
+            .catch((err: unknown) => {
+              setError(err instanceof Error ? err.message : "Could not save.");
+              setSaving(false);
+            });
+        }}
+      >
+        <h2>Add to the hub</h2>
+        <p className="caption">Save a pending item, deadline, or note to the shared project record.</p>
+        <div className="filters" style={{ marginTop: 14 }}>
+          {([
+            ["pending", "Pending item"],
+            ["deadline", "Deadline"],
+            ["note", "Note"],
+          ] as const).map(([value, label]) => (
+            <button key={value} type="button" className={`chip${kind === value ? " active" : ""}`} onClick={() => setKind(value)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div className="edit-grid" style={{ marginTop: 12 }}>
+          <label className="stack-field">
+            Project
+            <select className="field" value={selected?.id ?? ""} onChange={(e) => setProjectId(e.target.value)}>
+              {projects.map((project) => <option key={project.id} value={project.id}>{project.name}</option>)}
+            </select>
+          </label>
+          <label className="stack-field">
+            Whose Court
+            <select className="field" value={court} onChange={(e) => setCourt(e.target.value as CourtChoice)}>
+              {COURT_CHOICES.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </label>
+          <label className="stack-field wide">
+            {kind === "note" ? "Note" : "Title"}
+            <input className="field" value={title} onChange={(e) => setTitle(e.target.value)} placeholder={kind === "note" ? "Add a note" : "What needs to happen"} />
+          </label>
+          <label className="stack-field wide">
+            Due date (optional)
+            <input className="field" value={due} onChange={(e) => setDue(e.target.value)} placeholder="Optional due date" />
+          </label>
+          <label className="critical-toggle wide">
+            <input type="checkbox" checked={critical} onChange={(e) => setCritical(e.target.checked)} />
+            Mark as Critical
+          </label>
+        </div>
+        {error ? <p className="caption" style={{ color: "var(--overdue)" }}>{error}</p> : null}
+        <div className="modal-actions">
+          <button type="button" className="btn" onClick={onClose}>Cancel</button>
+          <button type="submit" className="btn brass" disabled={saving || !title.trim()}>{saving ? "Saving…" : "+ Add"}</button>
+        </div>
+      </form>
     </div>
   );
 }
@@ -398,6 +679,7 @@ function HomeView({
   setLayout,
   courtCounts,
   navigate,
+  quickFilter,
   pendingRow,
 }: {
   hub: HubSnapshot;
@@ -409,10 +691,11 @@ function HomeView({
   setLayout: (value: "Grid" | "List") => void;
   courtCounts: Record<CourtChoice, { open: number; overdue: number }>;
   navigate: (view: NavView) => void;
+  quickFilter: QuickFilter;
   pendingRow: (item: PendingItem) => React.ReactNode;
 }) {
   const openPending = hub.pending.filter((item) => !item.done);
-  const attention = openPending.filter((item) => item.overdue || item.dueIn7d || item.dueIn30d || item.critical);
+  const attention = sortByUrgency(openPending.filter((item) => item.overdue || item.dueIn7d || item.dueIn30d || item.critical));
   const maxCourt = Math.max(1, ...COURT_CHOICES.map((court) => courtCounts[court].open));
   const q = query.trim().toLowerCase();
   const filtered = hub.projects.filter((project) => {
@@ -454,6 +737,7 @@ function HomeView({
         </div>
       </section>
 
+      {quickFilter === "All" ? (
       <section className="panel">
         <div className="toolbar">
           <div>
@@ -464,6 +748,7 @@ function HomeView({
         </div>
         <div>{attention.length ? attention.map(pendingRow) : <p className="caption">Nothing open needs attention.</p>}</div>
       </section>
+      ) : null}
 
       <section className="panel">
         <h2>Capital Stack Snapshot</h2>
@@ -595,7 +880,7 @@ function PendingView(props: {
   projectId?: string;
 }) {
   const open = props.hub.pending.filter((item) => !item.done);
-  const rows = props.hub.pending.filter((item) => {
+  const rows = sortByUrgency(props.hub.pending.filter((item) => {
     if (props.projectId && item.projectId !== props.projectId) return false;
     if (!props.showDone && item.done) return false;
     if (props.pendingDir !== "All" && item.direction !== props.pendingDir) return false;
@@ -606,7 +891,7 @@ function PendingView(props: {
     const q = props.query.trim().toLowerCase();
     if (!q) return true;
     return `${item.title} ${item.projectName} ${item.courtLabel} ${item.notes}`.toLowerCase().includes(q);
-  });
+  }));
 
   return (
     <section className="panel">
@@ -685,7 +970,7 @@ function PendingRow({
   useEffect(() => { if (!editing) setDraft(item); }, [item, editing]);
 
   return (
-    <div className={`item${item.done ? " done" : ""}`}>
+    <div className={`item${item.done ? " done" : ""}${isCritical(item) && !item.done ? " critical" : ""}`}>
       <button type="button" className={`check${item.done ? " on" : ""}`} aria-label={item.done ? "Mark not done" : "Mark done"} onClick={() => void onPatch(item.id, { done: !item.done }, item.done ? "Marked open" : "Checked off")}>
         {item.done ? "✓" : ""}
       </button>
@@ -696,11 +981,20 @@ function PendingRow({
           <span>{item.direction}</span>
           <span>Due {item.due || "No date"}</span>
           {item.courtLabel ? <span>Listed with {item.courtLabel}</span> : null}
-          {item.done ? <span className="badge ok">Done</span> : item.overdue ? <span className="badge overdue">Overdue</span> : item.dueIn7d ? <span className="badge soon">Due in 7d</span> : item.critical || item.priority === "Critical" ? <span className="badge soon">Critical</span> : null}
+          {isCritical(item) && !item.done ? <span className="badge critical">CRITICAL</span> : null}
+          {item.done ? <span className="badge ok">Done</span> : item.overdue ? <span className="badge overdue">Overdue</span> : item.dueIn7d ? <span className="badge soon">Due in 7d</span> : null}
         </div>
         {item.notes ? <p className="caption">{item.notes}</p> : null}
-        <div className="stamp">Updated by {item.updatedBy || "Daily Sync"} · {formatCt(item.updatedAt)}</div>
+        <div className="stamp">{formatStamp(item.updatedBy, item.updatedAt)}</div>
         <div className="filters" style={{ marginTop: 8 }}>
+          <button
+            type="button"
+            className={`btn critical-btn${isCritical(item) ? " on" : ""}`}
+            aria-pressed={isCritical(item)}
+            onClick={() => void onPatch(item.id, { critical: !isCritical(item), priority: isCritical(item) ? "Normal" : "Critical" }, isCritical(item) ? "Critical cleared" : "Marked critical")}
+          >
+            {isCritical(item) ? "Critical" : "Mark Critical"}
+          </button>
           <button type="button" className="btn" onClick={() => setEditing(editing ? null : item.id)}>{editing ? "Close" : "Edit"}</button>
           <button type="button" className="btn" onClick={() => void onArchive()}>Archive</button>
         </div>
@@ -820,13 +1114,13 @@ function CourtView({
   navigate: (view: NavView) => void;
   count: { open: number; overdue: number };
 }) {
-  const rows = hub.pending.filter((item) => {
+  const rows = sortByUrgency(hub.pending.filter((item) => {
     if (item.court !== court) return false;
     if (!showDone && item.done) return false;
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return `${item.projectName} ${item.title}`.toLowerCase().includes(q);
-  });
+  }));
   return (
     <>
       <button type="button" className="btn" onClick={() => navigate("overview")}>← Back to Home</button>
@@ -944,7 +1238,7 @@ function DeadlineCard({
         </span>
       </div>
       <p>{item.note}</p>
-      <div className="stamp">Updated by {item.updatedBy} · {formatCt(item.updatedAt)}</div>
+      <div className="stamp">{formatStamp(item.updatedBy, item.updatedAt)}</div>
       <div className="filters" style={{ marginTop: 8 }}>
         <button type="button" className="btn" onClick={() => void api(`/api/deadlines/${item.id}`, { method: "PATCH", body: JSON.stringify({ done: !item.done }) }).then(async () => { flash(item.done ? "Marked open" : "Marked done"); await onReload(); })}>
           {item.done ? "Undo done" : "Mark done"}
@@ -1098,7 +1392,7 @@ function ContractCard({
       </div>
       <p>{item.terms}</p>
       <p>Deadline: {item.deadline}</p>
-      <div className="stamp">Updated by {item.updatedBy} · {formatCt(item.updatedAt)}</div>
+      <div className="stamp">{formatStamp(item.updatedBy, item.updatedAt)}</div>
       <div className="filters" style={{ marginTop: 8 }}>
         <button type="button" className="btn" onClick={() => setEditing(editing ? null : `ct-${item.id}`)}>{editing ? "Close" : "Edit"}</button>
         <button type="button" className="btn" onClick={() => void api(`/api/contracts/${item.id}`, { method: "DELETE" }).then(async () => { flash("Contract archived"); await onReload(); })}>Archive</button>
@@ -1192,7 +1486,7 @@ function ProjectView({
           <div className="metric"><div className="k">Next Milestone</div><div className="v">{project.nextMilestone} ({project.milestoneTarget})</div></div>
           <div className="metric"><div className="k">Budget Spent</div><div className="v">{project.budgetSpent}</div></div>
           <div className="metric"><div className="k">Open Pending</div><div className="v">{open.length} open · {items.filter((item) => item.done).length} done</div></div>
-          <div className="metric"><div className="k">Last Updated</div><div className="v">{project.updatedBy} · {formatCt(project.updatedAt)}</div></div>
+          <div className="metric"><div className="k">Last Updated</div><div className="v">{formatStamp(project.updatedBy, project.updatedAt)}</div></div>
         </div>
       </section>
       <section className="panel">
@@ -1369,6 +1663,10 @@ function optimisticPending(body: Record<string, unknown>): Partial<PendingItem> 
   if (typeof body.due === "string") next.due = body.due;
   if (typeof body.notes === "string") next.notes = body.notes;
   if (typeof body.priority === "string") next.priority = body.priority;
+  if (typeof body.critical === "boolean") {
+    next.critical = body.critical;
+    next.priority = body.critical ? "Critical" : "Normal";
+  }
   if (typeof body.projectId === "string") next.projectId = body.projectId;
   if (body.direction === "We Owe" || body.direction === "Owed to Us") next.direction = body.direction;
   return next;

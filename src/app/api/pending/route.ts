@@ -1,3 +1,4 @@
+import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isCourtChoice } from "@/lib/types";
@@ -19,8 +20,8 @@ export async function POST(request: Request) {
     return json({ error: "Title, project, and court are required." }, 400);
   }
 
-  const projects = await sql<{ id: string }>(
-    "select id from projects where scope = $1 and id = $2 and archived = false",
+  const projects = await sql<{ id: string; name: string }>(
+    "select id, name from projects where scope = $1 and id = $2 and archived = false",
     [viewer.scope, projectId],
   );
   if (!projects.length) return json({ error: "Project not found." }, 404);
@@ -42,8 +43,8 @@ export async function POST(request: Request) {
       court,
       court,
       String(body.notes ?? "").trim(),
-      body.priority === "Critical" ? "Critical" : "Normal",
-      body.priority === "Critical",
+      body.critical === true || body.priority === "Critical" ? "Critical" : "Normal",
+      body.critical === true || body.priority === "Critical",
       Math.floor(Date.now() / 1000),
       now,
       viewer.name,
@@ -51,5 +52,15 @@ export async function POST(request: Request) {
     ],
   );
   await bumpRevision(viewer.scope);
+  await notifyHubAlert({
+    actor: viewer.name,
+    actorEmail: viewer.email,
+    action: body.kind === "note" ? "note_added" : "added",
+    project: projects[0].name,
+    title,
+    court,
+    dueDate: String(body.due ?? "").trim(),
+    critical: body.critical === true || body.priority === "Critical",
+  });
   return json({ id, saved: true });
 }

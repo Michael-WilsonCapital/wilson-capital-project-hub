@@ -1,3 +1,4 @@
+import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { json, requireHubViewer } from "@/lib/viewer";
@@ -48,6 +49,15 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     ],
   );
   await bumpRevision(viewer.scope);
+  await notifyHubAlert({
+    actor: viewer.name,
+    actorEmail: viewer.email,
+    action: "updated",
+    project: projectName,
+    title: body.name !== undefined ? String(body.name).trim() || String(row.name) : String(row.name ?? ""),
+    court: "",
+    dueDate: body.deadline !== undefined ? String(body.deadline) : String(row.deadline ?? ""),
+  });
   return json({ saved: true });
 }
 
@@ -56,11 +66,27 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   if (!viewer.ok) return viewer.response;
   await ensureSeeded(viewer.scope);
   const { id } = await context.params;
+  const existing = await sql<Record<string, unknown>>(
+    "select * from contracts where scope = $1 and id = $2",
+    [viewer.scope, id],
+  );
   await sql(
     `update contracts set archived = true, updated_at = $3, updated_by = $4, updated_by_sub = $5
      where scope = $1 and id = $2`,
     [viewer.scope, id, new Date().toISOString(), viewer.name, viewer.sub],
   );
   await bumpRevision(viewer.scope);
+  const row = existing[0];
+  if (row) {
+    await notifyHubAlert({
+      actor: viewer.name,
+      actorEmail: viewer.email,
+      action: "updated",
+      project: String(row.project_name ?? ""),
+      title: String(row.name ?? ""),
+      court: "",
+      dueDate: String(row.deadline ?? ""),
+    });
+  }
   return json({ saved: true });
 }

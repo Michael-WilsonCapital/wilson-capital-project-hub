@@ -1,3 +1,4 @@
+import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isStage } from "@/lib/types";
@@ -73,6 +74,15 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   }
 
   await bumpRevision(viewer.scope);
+  await notifyHubAlert({
+    actor: viewer.name,
+    actorEmail: viewer.email,
+    action: "updated",
+    project: body.name !== undefined ? String(body.name).trim() || String(row.name) : String(row.name ?? ""),
+    title: body.name !== undefined ? String(body.name).trim() || String(row.name) : String(row.name ?? ""),
+    court: "",
+    dueDate: body.milestoneTarget !== undefined ? String(body.milestoneTarget) : String(row.milestone_target ?? ""),
+  });
   return json({ saved: true });
 }
 
@@ -81,11 +91,26 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   if (!viewer.ok) return viewer.response;
   await ensureSeeded(viewer.scope);
   const { id } = await context.params;
+  const existing = await sql<{ name: string }>(
+    "select name from projects where scope = $1 and id = $2",
+    [viewer.scope, id],
+  );
   await sql(
     `update projects set archived = true, updated_at = $3, updated_by = $4, updated_by_sub = $5
      where scope = $1 and id = $2`,
     [viewer.scope, id, new Date().toISOString(), viewer.name, viewer.sub],
   );
   await bumpRevision(viewer.scope);
+  if (existing[0]) {
+    await notifyHubAlert({
+      actor: viewer.name,
+      actorEmail: viewer.email,
+      action: "updated",
+      project: existing[0].name,
+      title: existing[0].name,
+      court: "",
+      dueDate: "",
+    });
+  }
   return json({ saved: true });
 }
