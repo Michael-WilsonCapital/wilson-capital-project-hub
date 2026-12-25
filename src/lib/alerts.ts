@@ -1,4 +1,3 @@
-const DEFAULT_WEBHOOK_URL = "https://api2.cursor.sh/automations/webhook/53c01c2c-d2fa-5b08-bb2b-d183da3940d3";
 const MICHAEL_EMAIL = "michael@wilsoncapitallp.com";
 
 export type HubAlertAction = "added" | "updated" | "checked_off" | "court_changed" | "note_added";
@@ -15,14 +14,25 @@ export type HubAlertPayload = {
   timestamp: string;
 };
 
+function configuredWebhookUrl(): string | null {
+  const raw = process.env.HUB_ALERT_WEBHOOK_URL?.trim() ?? "";
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function notifyHubAlert(payload: Omit<HubAlertPayload, "timestamp"> & { timestamp?: string }): Promise<void> {
   const secret = process.env.HUB_ALERT_WEBHOOK_SECRET?.trim() ?? "";
-  if (!secret) return;
+  const url = configuredWebhookUrl();
+  if (!secret || !url) return;
 
   const actorEmail = payload.actorEmail.trim();
   if (actorEmail.toLowerCase() === MICHAEL_EMAIL) return;
 
-  const url = process.env.HUB_ALERT_WEBHOOK_URL?.trim() || DEFAULT_WEBHOOK_URL;
   const body: HubAlertPayload = {
     actor: payload.actor,
     actorEmail,
