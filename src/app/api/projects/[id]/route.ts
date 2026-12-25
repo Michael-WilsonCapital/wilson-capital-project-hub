@@ -2,6 +2,7 @@ import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isStage } from "@/lib/types";
+import { safeHttpsUrl } from "@/lib/urls";
 import { json, requireHubViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -20,6 +21,9 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   const row = existing[0];
   const stage = body.stage !== undefined ? String(body.stage) : String(row.stage);
   if (!isStage(stage)) return json({ error: "Unknown stage." }, 400);
+  if (body.dataRoom !== undefined && body.dataRoom && !safeHttpsUrl(body.dataRoom)) {
+    return json({ error: "Data room links must be https addresses." }, 400);
+  }
 
   const needs =
     body.needsConfirmation !== undefined
@@ -52,7 +56,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
       needs ? JSON.stringify(needs) : null,
       body.contacts !== undefined ? String(body.contacts) : String(row.contacts ?? ""),
       body.notes !== undefined ? String(body.notes) : String(row.notes ?? ""),
-      body.dataRoom !== undefined ? (body.dataRoom ? String(body.dataRoom) : null) : row.data_room,
+      body.dataRoom !== undefined ? (body.dataRoom ? safeHttpsUrl(body.dataRoom) : null) : row.data_room,
       new Date().toLocaleDateString("en-US", {
         timeZone: "America/Chicago",
         month: "short",

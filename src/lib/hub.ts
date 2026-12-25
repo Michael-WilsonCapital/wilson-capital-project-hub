@@ -16,6 +16,7 @@ import {
   type Stage,
   type ViewerInfo,
 } from "./types";
+import { safeHttpsUrl } from "./urls";
 
 type SeedFile = typeof seed;
 
@@ -293,7 +294,7 @@ function mapProject(row: Record<string, unknown>): ProjectRecord {
     milestoneTarget: String(row.milestone_target ?? ""),
     budgetSpent: String(row.budget_spent ?? ""),
     lastUpdated: String(row.last_updated ?? ""),
-    dataRoom: row.data_room ? String(row.data_room) : null,
+    dataRoom: safeHttpsUrl(row.data_room),
     status: String(row.status ?? ""),
     needsConfirmation: asArray(row.needs_confirmation),
     contacts: String(row.contacts ?? ""),

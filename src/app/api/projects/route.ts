@@ -2,6 +2,7 @@ import { notifyHubAlert } from "@/lib/alerts";
 import { bumpRevision, ensureSeeded, slugify } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isStage } from "@/lib/types";
+import { safeHttpsUrl } from "@/lib/urls";
 import { json, requireHubViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
@@ -14,6 +15,9 @@ export async function POST(request: Request) {
   const name = String(body.name ?? "").trim();
   const stage = String(body.stage ?? "Underwriting");
   if (!name || !isStage(stage)) return json({ error: "Project name and stage are required." }, 400);
+  if (body.dataRoom && !safeHttpsUrl(body.dataRoom)) {
+    return json({ error: "Data room links must be https addresses." }, 400);
+  }
 
   let id = slugify(name);
   const taken = await sql<{ id: string }>("select id from projects where scope = $1 and id = $2", [
@@ -39,7 +43,7 @@ export async function POST(request: Request) {
       String(body.milestoneTarget ?? "TBD").trim() || "TBD",
       String(body.budgetSpent ?? "Not tracked in Hub").trim(),
       new Date().toLocaleDateString("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric", year: "numeric" }),
-      body.dataRoom ? String(body.dataRoom) : null,
+      body.dataRoom ? safeHttpsUrl(body.dataRoom) : null,
       String(body.status ?? "").trim() || "Newly added project.",
       String(body.contacts ?? "").trim(),
       String(body.notes ?? "").trim(),

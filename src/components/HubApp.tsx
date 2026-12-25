@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { courtLabel, formatStamp } from "@/lib/format";
+import { safeHttpsUrl } from "@/lib/urls";
 import {
   COURT_CHOICES,
   STAGE_ORDER,
@@ -1497,7 +1498,7 @@ function ProjectView({
         <p className="lede" style={{ color: "var(--body)" }}>{project.status}</p>
         {project.notes ? <p className="caption">{project.notes}</p> : null}
         {project.contacts ? <p className="caption">Contacts: {project.contacts}</p> : <p className="caption">No contacts on file yet.</p>}
-        {project.dataRoom ? <p><a href={project.dataRoom} target="_blank" rel="noreferrer">{project.name} — Dropbox Data Room</a></p> : <p className="caption">No Dropbox data room on file.</p>}
+        {safeHttpsUrl(project.dataRoom) ? <p><a href={safeHttpsUrl(project.dataRoom) ?? undefined} target="_blank" rel="noreferrer">{project.name} — Dropbox Data Room</a></p> : <p className="caption">No Dropbox data room on file.</p>}
         {editingProject ? (
           <div className="edit-grid">
             <label className="stack-field">Project name<input className="field" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} /></label>
