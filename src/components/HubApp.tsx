@@ -1474,7 +1474,7 @@ function ProjectView({
           {open.some((item) => item.overdue) ? <span className="badge overdue">{open.filter((item) => item.overdue).length} overdue</span> : null}
         </div>
       </div>
-      <div>
+      <div className="project-hero-head">
         <h1 className="page-title">{project.name}</h1>
         <p className="lede">{project.location} · {project.scale} · Updated {project.lastUpdated}</p>
       </div>
@@ -1604,13 +1604,12 @@ function ProjectGallery({ project }: { project: ProjectRecord }) {
           <figure key={image.src} className="plan-card">
             <button
               type="button"
-              className="hero media contain plan-open"
+              className="plan-open"
               onClick={() => setOpenIndex(index)}
               aria-label={`Open ${image.caption} full screen`}
             >
               <img src={image.src} alt={image.alt} />
             </button>
-            <figcaption>{image.caption}</figcaption>
           </figure>
         ))}
       </div>

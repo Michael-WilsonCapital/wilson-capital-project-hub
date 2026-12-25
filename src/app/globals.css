@@ -568,9 +568,14 @@ a { color: var(--sand); }
   border-bottom: 2px solid var(--brass);
 }
 
+.project-hero-head {
+  text-align: center;
+}
+
 .plan-single {
+  display: flex;
+  justify-content: center;
   width: 100%;
-  max-width: 64rem;
 }
 
 .plan-grid {
@@ -579,47 +584,43 @@ a { color: var(--sand); }
   gap: 16px;
   width: 100%;
   max-width: none;
+  justify-items: center;
 }
 
 .plan-card {
   margin: 0;
   min-width: 0;
-  background: var(--media);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  overflow: hidden;
-}
-
-.plan-card .hero {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  background: transparent;
   border: 0;
-  border-radius: 0;
-  border-bottom: 2px solid var(--brass);
-  height: 480px;
-  aspect-ratio: auto;
-}
-
-.plan-grid .plan-card .hero {
-  height: 420px;
 }
 
 .plan-open {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   padding: 0;
+  border: 0;
   cursor: zoom-in;
-  background: var(--media);
+  background: transparent;
 }
 
-.plan-card .media img {
+.plan-card img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 520px;
   object-fit: contain;
-  background: var(--media);
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
 }
 
-.plan-card figcaption {
-  padding: 10px 14px 12px;
-  color: var(--sand);
-  font-size: 13px;
-  letter-spacing: 0.02em;
+.plan-grid .plan-card img {
+  max-height: 460px;
 }
 
 .lightbox {
@@ -716,7 +717,7 @@ a { color: var(--sand); }
     grid-template-columns: 1fr;
   }
   .plan-single, .plan-grid { max-width: none; }
-  .plan-card .hero, .plan-grid .plan-card .hero { height: 400px; }
+  .plan-card img, .plan-grid .plan-card img { max-height: 400px; }
   .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .item { grid-template-columns: 28px minmax(0, 1fr); }
   .item .court-select { grid-column: 2; width: 100%; }
@@ -725,6 +726,6 @@ a { color: var(--sand); }
 }
 
 @media (min-width: 1024px) {
-  .plan-card .hero { height: 520px; }
-  .plan-grid .plan-card .hero { height: 460px; }
+  .plan-card img { max-height: 520px; }
+  .plan-grid .plan-card img { max-height: 460px; }
 }
