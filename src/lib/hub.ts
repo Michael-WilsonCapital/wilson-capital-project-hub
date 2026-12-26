@@ -17,6 +17,8 @@ import {
   type ViewerInfo,
 } from "./types";
 import { safeHttpsUrl } from "./urls";
+import { ensureWorkspace, mapTask, sortTasks } from "./workspace";
+import { ensureDefaultRoles } from "./access";
 
 type SeedFile = typeof seed;
 
@@ -247,6 +249,8 @@ export async function bumpRevision(scope: DataScope): Promise<string> {
 
 export async function readSnapshot(scope: DataScope, viewer: ViewerInfo): Promise<HubSnapshot> {
   await ensureSeeded(scope);
+  await ensureWorkspace(scope);
+  await ensureDefaultRoles(scope);
   const [meta, projects, pending, deadlines, contracts, debt, mud] = await Promise.all([
     sql<{ value: string }>("select value from hub_meta where scope = $1 and key = 'revision'", [scope]),
     sql<Record<string, unknown>>(
@@ -269,17 +273,145 @@ export async function readSnapshot(scope: DataScope, viewer: ViewerInfo): Promis
     sql<Record<string, unknown>>("select * from mud_summaries where scope = $1 order by sort_order", [scope]),
   ]);
 
-  const projectNames = new Map(projects.map((row) => [String(row.id), String(row.name)]));
+  const [taskRows, archivedTaskRows, archivedProjects, activity, milestones, draws, budgets, contacts, entitlements, pursuits, roles] = await Promise.all([
+    sql<Record<string, unknown>>("select * from tasks where scope = $1 and status <> 'archived'", [scope]),
+    sql<Record<string, unknown>>("select * from tasks where scope = $1 and status = 'archived'", [scope]),
+    sql<Record<string, unknown>>("select * from projects where scope = $1 and archived = true order by name", [scope]),
+    sql<Record<string, unknown>>("select * from activity_log where scope = $1 order by created_at desc limit 200", [scope]),
+    sql<Record<string, unknown>>("select * from milestones where scope = $1 order by due_date nulls last, title", [scope]),
+    sql<Record<string, unknown>>("select * from draws where scope = $1 order by label", [scope]),
+    sql<Record<string, unknown>>("select * from budgets where scope = $1", [scope]),
+    sql<Record<string, unknown>>("select * from contacts where scope = $1 order by category, name", [scope]),
+    sql<Record<string, unknown>>("select * from entitlements where scope = $1 order by kind, agency", [scope]),
+    sql<Record<string, unknown>>("select * from pursuits where scope = $1 and archived = false order by name", [scope]),
+    sql<Record<string, unknown>>("select email, role from hub_roles where scope = $1 order by email", [scope]),
+  ]);
+
+  const projectNames = new Map(
+    [...projects, ...archivedProjects].map((row) => [String(row.id), String(row.name)]),
+  );
+  const tasks = sortTasks(taskRows.map((row) => mapTask(row, projectNames.get(String(row.project_id)) ?? String(row.project_id))));
+  const nameOf = (id: string) => projectNames.get(id) ?? id;
 
   return {
     revision: meta[0]?.value ?? "0",
     viewer,
     projects: projects.map(mapProject),
-    pending: pending.map((row) => mapPending(row, projectNames.get(String(row.project_id)) ?? String(row.project_id))),
+    pending: tasks.map(taskToPending),
     deadlines: deadlines.map(mapDeadline),
     contracts: contracts.map(mapContract),
     debt: debt.map(mapDebt),
     mud: mud.map(mapMud),
+    tasks,
+    archivedTasks: archivedTaskRows.map((row) => mapTask(row, nameOf(String(row.project_id)))),
+    archivedProjects: archivedProjects.map(mapProject),
+    activity: activity.map((row) => ({
+      id: String(row.id),
+      actor: String(row.actor),
+      action: String(row.action),
+      projectId: row.project_id ? String(row.project_id) : null,
+      projectName: String(row.project_name ?? ""),
+      title: String(row.title ?? ""),
+      detail: String(row.detail ?? ""),
+      createdAt: String(row.created_at ?? ""),
+    })),
+    milestones: milestones.map((row) => ({
+      id: String(row.id),
+      projectId: String(row.project_id),
+      projectName: nameOf(String(row.project_id)),
+      kind: String(row.kind),
+      title: String(row.title),
+      dueDate: row.due_date ? String(row.due_date).slice(0, 10) : null,
+      dueLabel: String(row.due_label ?? ""),
+      notes: String(row.notes ?? ""),
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    draws: draws.map((row) => ({
+      id: String(row.id),
+      projectId: String(row.project_id),
+      projectName: nameOf(String(row.project_id)),
+      kind: String(row.kind),
+      label: String(row.label),
+      vendor: String(row.vendor ?? ""),
+      amount: String(row.amount ?? ""),
+      status: String(row.status ?? ""),
+      submittedOn: String(row.submitted_on ?? ""),
+      fundedOn: String(row.funded_on ?? ""),
+      notes: String(row.notes ?? ""),
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    budgets: budgets.map((row) => ({
+      projectId: String(row.project_id),
+      projectName: nameOf(String(row.project_id)),
+      budget: String(row.budget ?? ""),
+      actual: String(row.actual ?? ""),
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    contacts: contacts.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      firm: String(row.firm ?? ""),
+      role: String(row.role ?? ""),
+      category: String(row.category ?? ""),
+      email: String(row.email ?? ""),
+      phone: String(row.phone ?? ""),
+      projectIds: Array.isArray(row.project_ids) ? row.project_ids.map(String) : [],
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    entitlements: entitlements.map((row) => ({
+      id: String(row.id),
+      projectId: String(row.project_id),
+      projectName: nameOf(String(row.project_id)),
+      kind: String(row.kind),
+      agency: String(row.agency ?? ""),
+      status: String(row.status ?? ""),
+      targetDate: row.target_date ? String(row.target_date).slice(0, 10) : null,
+      targetLabel: String(row.target_label ?? ""),
+      notes: String(row.notes ?? ""),
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    pursuits: pursuits.map((row) => ({
+      id: String(row.id),
+      name: String(row.name),
+      location: String(row.location ?? ""),
+      scale: String(row.scale ?? ""),
+      summary: String(row.summary ?? ""),
+      nextStep: String(row.next_step ?? ""),
+      status: String(row.status ?? ""),
+      archived: Boolean(row.archived),
+      updatedAt: String(row.updated_at ?? ""),
+      updatedBy: String(row.updated_by ?? ""),
+    })),
+    roles: roles.map((row) => ({ email: String(row.email), role: String(row.role) })),
+  };
+}
+
+function taskToPending(task: import("./workspace").TaskRecord): PendingItem {
+  return {
+    id: task.id,
+    projectId: task.projectId,
+    projectName: task.projectName,
+    title: task.title,
+    due: task.dueLabel || task.dueDate || "",
+    direction: task.direction,
+    court: task.court,
+    courtLabel: task.externalParty,
+    notes: task.notes,
+    priority: task.critical ? "Critical" : "Normal",
+    overdue: task.overdue,
+    dueIn7d: task.dueIn7d,
+    dueIn30d: task.dueIn30d,
+    critical: task.critical,
+    done: task.status === "done",
+    archived: task.status === "archived",
+    sortOrder: 0,
+    updatedAt: task.updatedAt,
+    updatedBy: task.updatedBy,
   };
 }
 

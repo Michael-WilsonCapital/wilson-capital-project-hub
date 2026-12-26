@@ -3,13 +3,15 @@ import { bumpRevision, ensureSeeded } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isStage } from "@/lib/types";
 import { safeHttpsUrl } from "@/lib/urls";
-import { json, requireHubViewer } from "@/lib/viewer";
+import { forbidWrite, json, requireHubViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const viewer = await requireHubViewer(request);
   if (!viewer.ok) return viewer.response;
+  const blocked = forbidWrite(viewer.role);
+  if (blocked) return blocked;
   await ensureSeeded(viewer.scope);
   const { id } = await context.params;
   const body = (await request.json()) as Record<string, unknown>;
@@ -93,6 +95,8 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
 export async function DELETE(request: Request, context: { params: Promise<{ id: string }> }) {
   const viewer = await requireHubViewer(request);
   if (!viewer.ok) return viewer.response;
+  const blocked = forbidWrite(viewer.role);
+  if (blocked) return blocked;
   await ensureSeeded(viewer.scope);
   const { id } = await context.params;
   const existing = await sql<{ name: string }>(

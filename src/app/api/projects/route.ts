@@ -3,13 +3,15 @@ import { bumpRevision, ensureSeeded, slugify } from "@/lib/hub";
 import { sql } from "@/lib/db";
 import { isStage } from "@/lib/types";
 import { safeHttpsUrl } from "@/lib/urls";
-import { json, requireHubViewer } from "@/lib/viewer";
+import { forbidWrite, json, requireHubViewer } from "@/lib/viewer";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: Request) {
   const viewer = await requireHubViewer(request);
   if (!viewer.ok) return viewer.response;
+  const blocked = forbidWrite(viewer.role);
+  if (blocked) return blocked;
   await ensureSeeded(viewer.scope);
   const body = (await request.json()) as Record<string, unknown>;
   const name = String(body.name ?? "").trim();

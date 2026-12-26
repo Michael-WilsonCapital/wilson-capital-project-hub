@@ -752,6 +752,24 @@ a { color: var(--navy); }
   margin: 0 0 8px;
 }
 
+.digest {
+  white-space: pre-wrap;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--body);
+}
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+@media print {
+  .brand-bar, .rail, .mobile-nav, .court-filter, .header-actions, .btn, .filters, .composer, .toast { display: none !important; }
+  .shell { display: block; padding: 0; }
+  .panel, .record, .kpi { box-shadow: none; break-inside: avoid; }
+  body, .app { background: #fff; }
+}
+
 @media (max-width: 960px) {
   .brand-bar { padding: 10px 14px; }
   .brand-bar img { height: 36px; }

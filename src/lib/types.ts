@@ -54,7 +54,9 @@ export const OFFICIAL_PROJECT_NAMES = [
 
 export interface ViewerInfo {
   name: string;
+  email?: string;
   simulated: boolean;
+  role?: "Admin" | "Editor" | "Partner";
 }
 
 export interface ProjectRecord {
@@ -172,6 +174,17 @@ export interface HubSnapshot {
   contracts: ContractRecord[];
   debt: DebtFacility[];
   mud: MudSummary[];
+  tasks: import("./workspace").TaskRecord[];
+  archivedTasks: import("./workspace").TaskRecord[];
+  archivedProjects: ProjectRecord[];
+  activity: import("./workspace").ActivityRecord[];
+  milestones: import("./workspace").MilestoneRecord[];
+  draws: import("./workspace").DrawRecord[];
+  budgets: import("./workspace").BudgetRecord[];
+  contacts: import("./workspace").ContactRecord[];
+  entitlements: import("./workspace").EntitlementRecord[];
+  pursuits: import("./workspace").PursuitRecord[];
+  roles: import("./workspace").RoleRecord[];
 }
 
 export function isCourtChoice(value: string): value is CourtChoice {

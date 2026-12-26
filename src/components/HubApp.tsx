@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { courtLabel, formatStamp } from "@/lib/format";
 import { safeHttpsUrl } from "@/lib/urls";
+import { AccessPanel, ActivityView, ArchiveView, ContactsView, DrawsView, EntitlementsView, MilestonesView, MorningView, PursuitsView, TasksView } from "@/components/HubExtras";
 import {
   COURT_CHOICES,
   STAGE_ORDER,
@@ -16,7 +17,7 @@ import {
   type Stage,
 } from "@/lib/types";
 
-type NavView = "overview" | "pending" | "deadlines" | "contracts" | `court-${CourtChoice}` | `proj-${string}`;
+type NavView = "overview" | "morning" | "pending" | "deadlines" | "contracts" | "activity" | "milestones" | "draws" | "contacts" | "entitlements" | "pursuits" | "archive" | "access" | `court-${CourtChoice}` | `proj-${string}`;
 type StageFilter = "All" | Stage;
 type QuickFilter = "All" | "Critical" | "Overdue" | CourtChoice;
 type AddKind = "pending" | "deadline" | "note";
@@ -91,6 +92,8 @@ export function HubApp() {
   const [contractCat, setContractCat] = useState<"All" | ContractCategory>("All");
   const [quickFilter, setQuickFilter] = useState<QuickFilter>("All");
   const [addOpen, setAddOpen] = useState(false);
+  const [partnerPreview, setPartnerPreview] = useState(false);
+  const [morningPerson, setMorningPerson] = useState<"Michael" | "Taylor" | "All">("All");
 
   editingRef.current = editing;
 
@@ -193,6 +196,8 @@ export function HubApp() {
     );
   }
 
+  const readOnly = partnerPreview || hub.viewer.role === "Partner";
+
   const mobileOptions: { value: NavView; label: string }[] = [
     { value: "overview", label: "Home" },
     { value: "pending", label: `Pending Checklist (${openPending.length})` },
@@ -210,7 +215,12 @@ export function HubApp() {
         <button type="button" className="brand-home" onClick={() => navigate("overview")} aria-label="Wilson Capital, go to Home">
           <img src="/images/wc-logo-padded.png" alt="Wilson Capital logo" />
         </button>
-        <button type="button" className="btn header-add" onClick={() => setAddOpen(true)}>+ Add</button>
+        <div className="header-actions">
+          <a className="btn" href="/api/export/xlsx">Export Excel</a>
+          <button type="button" className="btn" onClick={() => window.print()}>Export PDF</button>
+          {hub.viewer.role === "Admin" ? <button type="button" className="btn" onClick={() => setPartnerPreview((value) => !value)}>{partnerPreview ? "Exit Partner View" : "Preview Partner View"}</button> : null}
+          {!readOnly ? <button type="button" className="btn header-add" onClick={() => setAddOpen(true)}>+ Add</button> : null}
+        </div>
       </header>
 
       <div className="shell">
@@ -226,14 +236,16 @@ export function HubApp() {
 
         <aside className="rail">
           <NavButton active={view === "overview"} onClick={() => navigate("overview")} label="Home" />
-          <NavButton active={view === "pending"} onClick={() => navigate("pending")} label="Pending Checklist" count={String(openPending.length)} />
-          <NavButton
-            active={view === "deadlines"}
-            onClick={() => navigate("deadlines")}
-            label="Deadlines & Tasks"
-            count={`${deadlines.filter((d) => d.window === "overdue" && !d.done).length} late`}
-            late={deadlines.some((d) => d.window === "overdue" && !d.done)}
-          />
+          <NavButton active={view === "morning"} onClick={() => navigate("morning")} label="Morning View" />
+          <NavButton active={view === "pending"} onClick={() => navigate("pending")} label="Tasks" count={String(openPending.length)} />
+          <NavButton active={view === "milestones"} onClick={() => navigate("milestones")} label="Milestones" />
+          <NavButton active={view === "draws"} onClick={() => navigate("draws")} label="Draws & Budget" />
+          <NavButton active={view === "contacts"} onClick={() => navigate("contacts")} label="Contacts" />
+          <NavButton active={view === "entitlements"} onClick={() => navigate("entitlements")} label="Permits & Entitlements" />
+          <NavButton active={view === "pursuits"} onClick={() => navigate("pursuits")} label="Pursuits Pipeline" />
+          <NavButton active={view === "activity"} onClick={() => navigate("activity")} label="Activity Log" />
+          <NavButton active={view === "archive"} onClick={() => navigate("archive")} label="Archive / Restore" />
+          {hub.viewer.role === "Admin" ? <NavButton active={view === "access"} onClick={() => navigate("access")} label="Permissions" /> : null}
           <NavButton active={view === "contracts"} onClick={() => navigate("contracts")} label="Contracts & Financing" count={String(contracts.length)} />
 
           <div className="group-label">Whose Court</div>
@@ -319,7 +331,19 @@ export function HubApp() {
               )}
             />
           ) : null}
+          {view === "morning" ? <MorningView hub={hub} person={morningPerson} setPerson={setMorningPerson} readOnly={readOnly} onReload={() => load(true)} flash={flash} /> : null}
+          {view === "activity" ? <ActivityView hub={hub} /> : null}
+          {view === "milestones" ? <MilestonesView hub={hub} readOnly={readOnly} onReload={() => load(true)} flash={flash} /> : null}
+          {view === "draws" ? <DrawsView hub={hub} readOnly={readOnly} onReload={() => load(true)} flash={flash} /> : null}
+          {view === "contacts" ? <ContactsView hub={hub} /> : null}
+          {view === "entitlements" ? <EntitlementsView hub={hub} /> : null}
+          {view === "pursuits" ? <PursuitsView hub={hub} readOnly={readOnly} onReload={() => load(true)} flash={flash} /> : null}
+          {view === "archive" ? <ArchiveView hub={hub} readOnly={readOnly} onReload={() => load(true)} flash={flash} /> : null}
+          {view === "access" ? <AccessPanel hub={hub} onReload={() => load(true)} flash={flash} /> : null}
           {view === "pending" ? (
+            <TasksView hub={hub} readOnly={readOnly} onReload={() => load(true)} flash={flash} />
+          ) : null}
+          {view === "deadlines" ? (
             <PendingView
               hub={hub}
               query={query}
@@ -391,6 +415,7 @@ export function HubApp() {
             <ProjectView
               project={projects.find((project) => project.id === view.slice(5))}
               hub={hub}
+              readOnly={readOnly}
               editing={editing}
               setEditing={setEditing}
               onPatch={patchPending}
@@ -997,7 +1022,7 @@ function PendingRow({
             {isCritical(item) ? "Critical" : "Mark Critical"}
           </button>
           <button type="button" className="btn" onClick={() => setEditing(editing ? null : item.id)}>{editing ? "Close" : "Edit"}</button>
-          <button type="button" className="btn" onClick={() => void onArchive()}>Archive</button>
+          <button type="button" className="btn" onClick={() => { if (window.confirm("Archive this item?")) void onArchive(); }}>Archive</button>
         </div>
         {editing ? (
           <div className="edit-grid">
@@ -1444,10 +1469,11 @@ function AddContractForm({ projects, projectId, onAdded }: { projects: ProjectRe
 }
 
 function ProjectView({
-  project, hub, editing, setEditing, onPatch, onReload, flash, navigate,
+  project, hub, editing, setEditing, onPatch, onReload, flash, navigate, readOnly,
 }: {
   project?: ProjectRecord;
   hub: HubSnapshot;
+  readOnly: boolean;
   editing: string | null;
   setEditing: (value: string | null) => void;
   onPatch: (id: string, body: Record<string, unknown>, message?: string) => Promise<void>;
@@ -1480,6 +1506,12 @@ function ProjectView({
         <p className="lede">{project.location} · {project.scale} · Updated {project.lastUpdated}</p>
       </div>
       <ProjectGallery project={project} />
+      {!readOnly ? <button type="button" className="btn" onClick={() => { if (window.confirm(`Archive ${project.name}?`)) void api("/api/workspace", { method: "POST", body: JSON.stringify({ kind: "archive-project", id: project.id, title: project.name }) }).then(async () => { flash("Project archived"); navigate("archive"); await onReload(); }); }}>Archive Project</button> : null}
+      <MilestonesView hub={hub} projectId={project.id} readOnly={readOnly} onReload={onReload} flash={flash} />
+      <DrawsView hub={hub} projectId={project.id} readOnly={readOnly} onReload={onReload} flash={flash} />
+      <ContactsView hub={hub} projectId={project.id} />
+      <EntitlementsView hub={hub} projectId={project.id} />
+      <ActivityView hub={hub} projectId={project.id} />
       <section className="panel">
         <div className="metrics">
           <div className="metric"><div className="k">Stage</div><div className="v">{project.stage}</div></div>
