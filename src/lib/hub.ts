@@ -42,6 +42,13 @@ function iso(value: unknown): string {
   return String(value ?? "");
 }
 
+function dateOnly(value: unknown): string | null {
+  if (!value) return null;
+  if (value instanceof Date) return value.toISOString().slice(0, 10);
+  const text = String(value);
+  return /^\d{4}-\d{2}-\d{2}/.test(text) ? text.slice(0, 10) : null;
+}
+
 export async function ensureSeeded(scope: DataScope): Promise<void> {
   seedLock.hubSeed ??= {};
   seedLock.hubSeed[scope] ??= seedScope(scope).catch((error: unknown) => {
@@ -321,7 +328,7 @@ export async function readSnapshot(scope: DataScope, viewer: ViewerInfo): Promis
       projectName: nameOf(String(row.project_id)),
       kind: String(row.kind),
       title: String(row.title),
-      dueDate: row.due_date ? String(row.due_date).slice(0, 10) : null,
+      dueDate: dateOnly(row.due_date),
       dueLabel: String(row.due_label ?? ""),
       notes: String(row.notes ?? ""),
       updatedAt: String(row.updated_at ?? ""),

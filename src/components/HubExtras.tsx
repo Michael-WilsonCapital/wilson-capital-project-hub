@@ -104,6 +104,7 @@ export function TaskLine({ task, readOnly, onReload, flash }: { task: TaskRecord
       <button type="button" className={`check${task.status === "done" ? " on" : ""}`} disabled={readOnly} onClick={() => void patch({ status: task.status === "done" ? "open" : "done" }, task.status === "done" ? "Marked open" : "Checked off")}>{task.status === "done" ? "✓" : ""}</button>
       <div>
         <div className="item-title">{task.title}</div>
+        {task.notes ? <p className="caption">{task.notes}</p> : null}
         <div className="meta">
           <span>{task.projectName}</span>
           <span>{formatDueDisplay(task.dueDate, task.dueLabel)}</span>
@@ -160,6 +161,7 @@ export function ActivityView({ hub, projectId }: { hub: HubSnapshot; projectId?:
         <article key={item.id} className="record">
           <h3>{item.action.replace(/_/g, " ")}</h3>
           <p>{item.actor} · {item.projectName || "Hub"} · {item.title}</p>
+          {item.detail ? <p className="caption">{item.detail}</p> : null}
           <p>{item.createdAt}</p>
         </article>
       )) : <p className="caption">No activity yet.</p>}
@@ -179,6 +181,7 @@ export function MilestonesView({ hub, projectId, readOnly, onReload, flash }: { 
         <article key={item.id} className="record">
           <h3>{item.projectName} · {item.kind}</h3>
           <p>{item.title}</p>
+          {item.notes ? <p className="caption">{item.notes}</p> : null}
           <p>{countdownLabel(item.dueDate)} · {formatDueDisplay(item.dueDate, item.dueLabel)}</p>
           {calendarLink(item.title, item.dueDate) ? <p><a href={calendarLink(item.title, item.dueDate) ?? "#"} target="_blank" rel="noreferrer">Add to Google Calendar</a></p> : null}
         </article>

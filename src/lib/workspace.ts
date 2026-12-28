@@ -1,3 +1,4 @@
+import { applyDailySync20261228 } from "./dailySync";
 import { sql } from "./db";
 import { chicagoToday, compareDue, parseDueLabel } from "./dates";
 import { isCourtChoice, type CourtChoice, type DataScope } from "./types";
@@ -212,7 +213,10 @@ export async function logActivity(
 
 export async function ensureWorkspace(scope: DataScope): Promise<void> {
   const ready = await sql<{ value: string }>("select value from hub_meta where scope = $1 and key = 'workspace'", [scope]);
-  if (ready.length) return;
+  if (ready.length) {
+    await applyDailySync20261228(scope);
+    return;
+  }
 
   const projects = await sql<{ id: string; name: string; budget_spent: string; milestone_target: string; next_milestone: string }>(
     "select id, name, budget_spent, milestone_target, next_milestone from projects where scope = $1",
@@ -318,6 +322,7 @@ export async function ensureWorkspace(scope: DataScope): Promise<void> {
      on conflict (scope, key) do update set value = excluded.value`,
     [scope],
   );
+  await applyDailySync20261228(scope);
 }
 
 async function seedMilestones(
@@ -329,6 +334,7 @@ async function seedMilestones(
     { id: "ms-atlas-feas", projectId: "atlas-ranch", kind: "Feasibility", title: "D.R. Horton feasibility period ends", label: "Dec 27" },
     { id: "ms-atlas-title", projectId: "atlas-ranch", kind: "Title Objections", title: "Title-objection cure period ends", label: "Dec 28" },
     { id: "ms-atlas-close", projectId: "atlas-ranch", kind: "Closing", title: "D.R. Horton lot closing", label: "Feb 5 (est.)" },
+    { id: "ms-atlas-school", projectId: "atlas-ranch", kind: "Groundbreaking", title: "Atlas Ranch Elementary School groundbreaking", label: "Feb 15, 2027" },
     { id: "ms-mlk-em", projectId: "mlk-tannehill", kind: "Earnest Money", title: "Independence Title earnest money confirmation", label: "Dec 24" },
     { id: "ms-mlk-title", projectId: "mlk-tannehill", kind: "Title Objections", title: "Title commitment due", label: "Dec 31" },
     { id: "ms-mlk-close", projectId: "mlk-tannehill", kind: "Closing", title: "PSA closing", label: "Dec 16, 2027" },
@@ -364,6 +370,7 @@ async function seedDraws(scope: DataScope): Promise<void> {
     ["draw-pay7", "blue-sky", "Contractor Pay App", "Pay App #7", "CC Carlton", "$2,569,021.76", "Submitted", "", "", "Retainage settled; ready to pay before Dec 31 once Sae and Taylor approve."],
     ["draw-pay3", "ridge-west", "Contractor Pay App", "Pay App #3", "CC Carlton", "$1.17M", "Submitted", "", "", "Listed with the Dec 31 Ridge West checklist."],
     ["draw-req6", "blue-sky", "MUD Requisition", "Req #6", "Chisholm MUD No. 1", "$4.21M", "Submitted", "Dec 1", "", "About $3.01M pro forma; wire confirmation pending."],
+    ["draw-req7", "blue-sky", "MUD Requisition", "Req #7", "Chisholm MUD No. 1", "$2,728,830.76", "Submitted", "Dec 25", "", "MUD costs incurred $2,728,830.76 for period 2026-11-28 to 2026-12-27, submitted Dec 25 by Monica Molina (Clark Wilson Builder) to Ty for review/approval. After approval, Req #7 Project Fund form + G702/703 go out for signature. Status: Submitted / pending approval. MUD item, CFO-owned."],
     ["draw-req1", "ridge-west", "MUD Requisition", "Req #1", "Parklands MUD No. 1", "$4.77M", "Submitted", "Dec 15", "", "About $17.50M pro forma."],
     ["draw-co9", "blue-sky", "Contractor Pay App", "CO 9", "Kimley-Horn / ABHR", "$230,670", "Submitted", "", "", "Water import write-up due with Jan 5 consultant reports."],
   ];
@@ -403,12 +410,14 @@ async function seedContacts(scope: DataScope): Promise<void> {
     ["ct-ccad", "Julia Crawford", "CCAD", "Consultant", "Brokers / Consultants", "", ["blue-sky"]],
     ["ct-abhr", "ABHR", "ABHR", "Engineer", "Engineers", "", ["blue-sky", "ridge-west", "atlas-ranch"]],
     ["ct-dbc", "Mona", "DBC", "Counsel", "Counsel", "", ["atlas-ranch", "ridge-west"]],
+    ["ct-erin-snider", "Erin Snider", "Cohere Life", "HOA manager", "Brokers / Consultants", "esnider@coherelife.com", ["easton-park"]],
+    ["ct-stephen-dorman", "Stephen P. Dorman, P.E.", "Sledge Engineering", "VP", "Engineers", "stephen@sledge.biz", ["atlas-ranch"]],
   ];
   for (const [id, name, firm, role, category, email, projectIds] of rows) {
     await sql(
       `insert into contacts (scope, id, name, firm, role, category, email, phone, project_ids, updated_by)
-       values ($1,$2,$3,$4,$5,$6,$7,'',$8::jsonb,'Seed') on conflict do nothing`,
-      [scope, id, name, firm, role, category, email, JSON.stringify(projectIds)],
+       values ($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,'Seed') on conflict do nothing`,
+      [scope, id, name, firm, role, category, email, id === "ct-erin-snider" ? "602.638.3846" : "", JSON.stringify(projectIds)],
     );
   }
 }
