@@ -1,4 +1,5 @@
 import { applyDailySync20261228 } from "./dailySync";
+import { applyEveningSync20261228 } from "./eveningSync";
 import { sql } from "./db";
 import { chicagoToday, compareDue, parseDueLabel } from "./dates";
 import { isCourtChoice, type CourtChoice, type DataScope } from "./types";
@@ -215,6 +216,7 @@ export async function ensureWorkspace(scope: DataScope): Promise<void> {
   const ready = await sql<{ value: string }>("select value from hub_meta where scope = $1 and key = 'workspace'", [scope]);
   if (ready.length) {
     await applyDailySync20261228(scope);
+    await applyEveningSync20261228(scope);
     return;
   }
 
@@ -323,6 +325,7 @@ export async function ensureWorkspace(scope: DataScope): Promise<void> {
     [scope],
   );
   await applyDailySync20261228(scope);
+  await applyEveningSync20261228(scope);
 }
 
 async function seedMilestones(
