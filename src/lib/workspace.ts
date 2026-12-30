@@ -2,6 +2,7 @@ import { applyDailySync20261228 } from "./dailySync";
 import { applyEveningSync20261228 } from "./eveningSync";
 import { applyDailySync20261229 } from "./dailySync20261229";
 import { applyMiddayUpdate20261229 } from "./middayUpdate20261229";
+import { applyDailySync20261230 } from "./dailySync20261230";
 import { sql } from "./db";
 import { chicagoToday, compareDue, parseDueLabel } from "./dates";
 import { isCourtChoice, type CourtChoice, type DataScope } from "./types";
@@ -221,6 +222,7 @@ export async function ensureWorkspace(scope: DataScope): Promise<void> {
     await applyEveningSync20261228(scope);
     await applyDailySync20261229(scope);
     await applyMiddayUpdate20261229(scope);
+    await applyDailySync20261230(scope);
     return;
   }
 
@@ -332,6 +334,7 @@ export async function ensureWorkspace(scope: DataScope): Promise<void> {
   await applyEveningSync20261228(scope);
   await applyDailySync20261229(scope);
   await applyMiddayUpdate20261229(scope);
+  await applyDailySync20261230(scope);
 }
 
 async function seedMilestones(
